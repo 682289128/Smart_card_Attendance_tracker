@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Attendance Report</title>
+    <link rel="stylesheet" href="./css/weekly-export.css?v=1.1">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/fontawesome.min.css">
+    <script src="js/html2canvas.min.js"></script> <!-- Local html2canvas -->
+    <script src="js/jspdf.umd.min.js"></script> <!-- Local jsPDF -->
+</head>
+<body>
+    <header class="sub-header">
+            
+    </header>
+    <header class="header">
+        <span class="back-arrow" onclick="goBack()"><i class="fas fa-arrow-left"></i></span>
+        Export Weekly Attendance
+      </header>
+
+    <div class="report-form-wrapper" id="weekly-report-form">
+        <div class="select-group">
+            <label for="class-selection">Select Class:</label>
+            <select id="class-selection" onchange="populateMonthDropdown()">
+                <option value="">--Select Class--</option>
+                <option value="Class A">Class A</option>
+                <option value="Class B">Class B</option>
+            </select>
+        </div>
+
+        <div class="select-group" id="month-group" style="display: none;">
+            <label for="month-selection">Select Month:</label>
+            <select id="month-selection" onchange="populateWeekDropdown()">
+                <!-- Months will be populated here -->
+            </select>
+        </div>
+
+        <div class="select-group" id="week-group" style="display: none;">
+            <label for="week-selection">Select Week:</label>
+            <select id="week-selection">
+                <!-- Weeks will be populated here -->
+            </select>
+        </div>
+
+        <button class="generate-button" id="generate-report-button" onclick="generateReport()">Generate Report</button>
+    </div>
+
+    <div class="report-container" id="attendance-report-container">
+        <h2 class="head">Weekly Attendance Report</h2>
+        <p id="selected-info">
+            <span id="selected-class-display"></span>
+            <span id="department"></span>
+            <span id="month-display"></span>
+            <span id="selected-week-display" ></span>
+            <span id="week-display"></span>
+        </p>
+        <button class="download-button green" onclick="downloadImage()">Download as Image</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Student Name</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                    <th>Weekly Rate</th>
+                </tr>
+            </thead>
+            <tbody id="attendance-body">
+                <!-- Sample Data -->
+                
+            </tbody>
+        </table>
+
+        <div class="download-buttons">
+            <label for="format-selection">Download Format:</label>
+            <select id="format-selection">
+                <option value="csv">CSV</option>
+                <option value="pdf">PDF</option>
+            </select>
+            <button class="download-button blue" onclick="downloadFile()">Download</button>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+        window.history.back();
+    }
+   
+   
+
+ document.addEventListener("DOMContentLoaded", function () {
+    fetchClasses();
+});
+
+function fetchClasses() {
+    fetch("weeklyexport.php")
+        .then(response => response.json())
+        .then(data => {
+            if (!data.classes) {
+                console.error("Invalid data format:", data);
+                return;
+            }
+            const classDropdown = document.getElementById("class-selection");
+            classDropdown.innerHTML = '<option value="">--Select Class--</option>';
+            data.classes.forEach(cls => {
+                const option = document.createElement("option");
+                option.value = cls.id;
+                option.textContent = cls.class_name;
+                classDropdown.appendChild(option);
+            });
+
+            // Ensure month and week dropdowns are hidden initially
+            document.getElementById('month-group').style.display = 'none';
+            document.getElementById('week-group').style.display = 'none';
+        })
+        .catch(error => console.error("Error fetching classes:", error));
+}
+
+document.getElementById("class-selection").addEventListener("change", function () {
+    if (this.value) {
+        populateMonthDropdown();
+    } else {
+        document.getElementById('month-group').style.display = 'none';
+        document.getElementById('week-group').style.display = 'none';
+    }
+});
+
+document.getElementById("weekly-report-form").style.display = 'block';
+
+function populateMonthDropdown() {
+    const months = [
+        { value: '', label: 'Select Month' },
+        { value: '2025-01', label: 'January 2025' },
+        { value: '2025-02', label: 'February 2025' },
+        { value: '2025-03', label: 'March 2025' },
+        { value: '2025-04', label: 'April 2025' },
+        { value: '2025-05', label: 'May 2025' },
+        { value: '2025-06', label: 'June 2025' },
+        { value: '2025-07', label: 'July 2025' },
+        { value: '2025-08', label: 'August 2025' },
+        { value: '2025-09', label: 'September 2025' },
+        { value: '2025-10', label: 'October 2025' },
+        { value: '2025-11', label: 'November 2025' },
+        { value: '2025-12', label: 'December 2025' }
+    ];
+    const monthDropdown = document.getElementById('month-selection');
+    monthDropdown.innerHTML = "";
+    months.forEach(month => {
+        const option = document.createElement('option');
+        option.value = month.value;
+        option.textContent = month.label;
+        monthDropdown.appendChild(option);
+    });
+
+    document.getElementById('month-group').style.display = 'block';
+    document.getElementById('week-group').style.display = 'none';  // Hide week group initially
+}
+
+// Event listener to show weeks dropdown when month is selected
+document.getElementById("month-selection").addEventListener("change", function () {
+    if (this.value) {
+        populateWeekDropdown(this.value);
+    } else {
+        document.getElementById('week-group').style.display = 'none';
+    }
+});
+
+function populateWeekDropdown(selectedMonth) {
+    if (!selectedMonth) return; // Add guard to prevent errors if month is empty or invalid
+    const [year, month] = selectedMonth.split('-').map(Number);
+    const weeks = getWeeksInMonth(year, month);
+    const weekDropdown = document.getElementById("week-selection");
+    weekDropdown.innerHTML = '<option value="">--Select Week--</option>';
+
+    weeks.forEach((week, index) => {
+        const option = document.createElement("option");
+        option.value = `${week.start}|${week.end}`;
+        option.textContent = `Week ${index + 1} (${week.start} - ${week.end})`;
+        weekDropdown.appendChild(option);
+    });
+
+    document.getElementById('week-group').style.display = 'block';
+}
+
+// Function to calculate weeks dynamically
+function getWeeksInMonth(year, month) {
+    const firstDay = new Date(year, month - 1, 1);
+    const lastDay = new Date(year, month, 0);
+    let weeks = [];
+    let startDate = firstDay;
+
+    while (startDate <= lastDay) {
+        let weekStart = new Date(startDate);
+        let weekEnd = new Date(startDate);
+        weekEnd.setDate(weekStart.getDate() + 6);
+        if (weekEnd > lastDay) weekEnd = lastDay;
+        weeks.push({ start: formatDate(weekStart), end: formatDate(weekEnd) });
+        startDate.setDate(startDate.getDate() + 7);
+    }
+
+    return weeks;
+}
+
+function formatDate(date) {
+    return date.toISOString().split('T')[0];
+}
+       
+function generateReport() {
+    const selectedClass = document.getElementById('class-selection').value;
+    const selectedClassName = document.getElementById('class-selection').options[document.getElementById('class-selection').selectedIndex].text;
+    const selectedMonth = document.getElementById('month-selection').value;
+    const selectedWeek = document.getElementById('week-selection').value;
+    const SelectedWeekIndex = document.getElementById('week-selection').selectedIndex + 1;
+
+    if (!selectedClass || !selectedMonth || !selectedWeek) {
+        alert('Please select all options.');
+        return;
+    }
+
+    const [weekStart, weekEnd] = selectedWeek.split('|');
+
+    // Function to truncate subject names to max 10 characters including spaces
+    function truncateSubjectName(name) {
+        return name.length > 10 ? name.substring(0, 10) + "..." : name;
+    }
+
+    function formatDate(dateStr) {
+        const date = new Date(dateStr);
+        const options = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+        let formattedDate = date.toLocaleDateString('en-GB', options);
+
+        const day = date.getDate();
+        let suffix = "th";
+        if (day % 10 === 1 && day !== 11) suffix = "st";
+        else if (day % 10 === 2 && day !== 12) suffix = "nd";
+        else if (day % 10 === 3 && day !== 13) suffix = "rd";
+
+        return formattedDate.replace(/\d+/, day + suffix);
+    }
+
+    const formattedWeek = `${SelectedWeekIndex}: ${formatDate(weekStart)} To ${formatDate(weekEnd)}`;
+
+    document.getElementById('selected-class-display').innerText = `Class: ${selectedClassName}`;
+    document.getElementById('selected-week-display').innerText = `Week: ${formattedWeek}`;
+
+    fetch(`weeklyexport.php?action=fetch_report&class_id=${selectedClass}&week_start=${weekStart}&week_end=${weekEnd}`)
+        .then(response => response.json())
+        .then(data => {
+            console.log("Fetched Data:", data);
+
+            if (!Array.isArray(data.students)) {
+                console.error("Unexpected response format:", data);
+                alert("No data found or invalid response.");
+                return;
+            }
+
+            const attendanceBody = document.getElementById("attendance-body");
+            attendanceBody.innerHTML = ""; 
+
+            let rowNumber = 1;
+
+            data.students.forEach(student => {
+                const row = document.createElement("tr");
+                row.innerHTML = `<td>${rowNumber++}</td><td>${student.full_name}</td>`;
+
+                ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].forEach(day => {
+                    const subjects = data.subjects[day] || [];
+                    let attendanceHTML = "<div>";
+
+                    subjects.forEach(subject => {
+                        const subjectName = truncateSubjectName(subject.subject_name);
+                        const subjectId = subject.subject_id;
+                        let status = student.attendance[day]?.[subjectId] || "No record";
+
+                        let statusColor;
+                        switch (status.toLowerCase()) {
+                            case "present":
+                                statusColor = "green";
+                                break;
+                            case "late":
+                                statusColor = "orange";
+                                break;
+                            case "absent":
+                                statusColor = "red";
+                                break;
+                            default:
+                                statusColor = "#007bff"; // For "No record"
+                        }
+
+                        attendanceHTML += `<li><span class="subject">${subjectName}</span> 
+                                           <span class="status" style="color:${statusColor};">${status}</span></li>`;
+                    });
+
+                    attendanceHTML += "</div>";
+                    row.innerHTML += `<td>${attendanceHTML}</td>`;
+                });
+
+                const weeklyRate = student.weekly_rate.toFixed(2);
+                row.innerHTML += `<td>${weeklyRate}%</td>`;
+
+                attendanceBody.appendChild(row);
+            });
+
+            document.getElementById('attendance-report-container').style.display = 'block';
+
+            const monthNames = [
+                "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            const year = selectedMonth.split('-')[0];
+            const monthIndex = parseInt(selectedMonth.split('-')[1]) - 1;
+            
+            document.getElementById('weekly-report-form').style.display = 'none';
+        })
+        .catch(error => console.error("Error fetching report:", error));
+}
+
+
+        function downloadImage() {
+        const reportContainer = document.getElementById('attendance-report-container');
+        
+        // Hide unnecessary elements before capturing
+        document.querySelectorAll('.download-button, .download-buttons, #weekly-report-form').forEach(el => el.style.display = 'none');
+
+        html2canvas(reportContainer).then(canvas => {
+            const link = document.createElement('a');
+            const selectedClass = document.getElementById('class-selection').value;
+            const selectedMonth = document.getElementById('month-selection').value.replace('-', '_');
+            const selectedWeek = document.getElementById('week-selection').value;
+            const fileName = `${selectedClass}_${selectedMonth}_Week${selectedWeek}.png`;
+
+            link.href = canvas.toDataURL();
+            link.download = fileName;
+            link.click();
+            
+            // Restore elements after capture
+            document.querySelectorAll('.download-button, .download-buttons, #weekly-report-form').forEach(el => el.style.display = '');
+        });
+    }
+
+    function downloadFile() {
+        const format = document.getElementById('format-selection').value;
+        if (format === 'csv') {
+            downloadCSV();
+        } else if (format === 'pdf') {
+            downloadPDF();
+        }
+    }
+
+    function downloadCSV() {
+        let csvContent = "No,Student Name,Monday,Tuesday,Wednesday,Thursday,Friday,Weekly Rate\n";
+        document.querySelectorAll("#attendance-body tr").forEach(row => {
+            let rowData = [];
+            row.querySelectorAll("td").forEach((cell, index) => {
+                if (index >= 2 && index <= 6) { // Days (Monday - Friday)
+                    let subjects = [];
+                    cell.querySelectorAll("li").forEach(li => {
+                        subjects.push(`${li.querySelector(".subject").innerText} (${li.querySelector(".status").innerText})`);
+                    });
+                    rowData.push(`"${subjects.join("\n")}"`); // Ensure multiple subjects fit in one cell
+                } else {
+                    rowData.push(cell.innerText);
+                }
+            });
+            csvContent += rowData.join(",") + "\n";
+        });
+
+        const selectedClass = document.getElementById('class-selection').value;
+        const selectedMonth = document.getElementById('month-selection').value.replace('-', '_');
+        const selectedWeek = document.getElementById('week-selection').value;
+        const fileName = `${selectedClass}_${selectedMonth}_Week${selectedWeek}.csv`;
+
+        const blob = new Blob([csvContent], { type: "text/csv" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        link.click();
+    }
+
+    function downloadPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF('landscape');
+        
+        const reportContainer = document.getElementById('attendance-report-container');
+        document.querySelectorAll('.download-button, .download-buttons, #weekly-report-form').forEach(el => el.style.display = 'none');
+
+        html2canvas(reportContainer).then(canvas => {
+            const imgData = canvas.toDataURL('image/png');
+            const imgWidth = 280;
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+            doc.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+            const selectedClass = document.getElementById('class-selection').value;
+            const selectedMonth = document.getElementById('month-selection').value.replace('-', '_');
+            const selectedWeek = document.getElementById('week-selection').value;
+            const fileName = `${selectedClass}_${selectedMonth}_Week${selectedWeek}.pdf`;
+
+            doc.save(fileName);
+
+            document.querySelectorAll('.download-button, .download-buttons, #weekly-report-form').forEach(el => el.style.display = '');
+        });
+    }
+    
+    </script>
+</body>
+</html>

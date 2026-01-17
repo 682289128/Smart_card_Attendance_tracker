@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Page</title>
+    <link rel="icon" href="./Images/green logo.png" type="image/png" >
+    <link rel="stylesheet" href="./css/contact.css?v=1.0">
+    <link rel="stylesheet" href="./fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="stylesheet" href="./fontawesome-free-6.5.2-web/css/fontawesome.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="./Images/green logo1.png" alt="Logo">
+            <span>Smart Attendance<br>System</span>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a class="a" href="index.html">Home</a></li>
+                <li><a class="a" href="./About.html">About us</a></li>
+                <li><a class="a" href="./Service.html">Services</a></li>
+                <li><a class="active" href="./contact.html">Contact us</a</li>
+                <li><a class="login-button" href="./login.php"><button class="login" type="button">Login</button></a></li>
+                <div class="drop-down-container">
+                    <!-- Arrow icon -->
+                    <i id="dropdown-arrow" class="fa fa-chevron-down"></i>
+                    
+                    <!-- Dropdown Menu -->
+                    <div id="dropdown" class="dropdown-content">
+                        <a href="./registration.php"><button id="register-admin-btn">Register as Admin</button></a>
+                    </div>
+                </div>
+            </ul>
+        </nav>
+    </header>
+<section>
+    <div class="contact-container">
+        <h1 class="page-title">Contact Us</h1>
+        <div class="contact-form">
+            <form action="#" method="post">
+                <div class="form-field">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Your Email Address" required>
+                </div>
+                <div class="form-field">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+        <div class="contact-info">
+            <p><strong>Email:</strong> support@smartcard.com</p>
+            <p><strong>Phone:</strong> +237 684 567 890</p>
+        </div>
+    </div>
+</section>
+<footer class="footer">
+    <i>&copy; 2025 Smart Attendance System. All Rights Reserved.</i>
+</footer>
+
+
+<div id="loading-container">
+    <div class="loading-spinner">
+        <span class="loading-text">loading</span>
+    </div>
+</div>
+</body>
+<script>
+    
+document.getElementById('dropdown-arrow').addEventListener('click', function() {
+    var dropdown = document.getElementById('dropdown');
+    var arrow = document.getElementById('dropdown-arrow');
+
+    // Toggle dropdown visibility
+    dropdown.classList.toggle('show');
+
+    // Toggle arrow rotation
+    arrow.classList.toggle('clicked');
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const loadingContainer = document.getElementById("loading-container");
+
+    // Delay for links before navigating
+    document.querySelectorAll("a").forEach(link => {
+        if (link.href) {
+            link.addEventListener("click", function (event) {
+                event.preventDefault();
+                loadingContainer.style.display = "flex";
+                setTimeout(() => {
+                    window.location.href = link.href;
+                }, 1500);
+            });
+        }
+    });
+
+    // Delay for form submissions
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", function () {
+            loadingContainer.style.display = "flex";
+        });
+    });
+
+    // Hide loading screen when the page fully loads
+    window.addEventListener("load", function () {
+        loadingContainer.style.display = "none";
+    });
+});
+</script>
+</html>

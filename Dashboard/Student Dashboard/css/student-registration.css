@@ -1,0 +1,255 @@
+body{
+    margin: 0px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: right;
+    user-select: none;
+    font-family: Arial, sans-serif;
+    background-color: #10441C;
+}
+
+.fas{
+    font-size: 24px;
+}
+
+aside{
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+section{
+    width: 100%;
+    height: 100vh;
+    background-color: #F4F4F4;
+}
+
+header{
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+   background-color: #fff;
+   h2{
+    font-size: 30px;
+    font-weight: 300;
+    color:#007BFF;
+   }
+}
+
+
+
+.container{
+    width: 100%;
+    height: 86vh;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+}
+.times{
+    width: 95%;
+    margin-left: 4%;
+    display: flex;
+    justify-content: right;
+    button{
+        width: 40px;
+        height: 40px;
+        border-radius: 3px;
+        border: none;
+        background-color: #fff;
+        cursor: pointer;
+        color: red;
+        box-shadow: 1px 1px 1px 1px rgba(178, 178, 178, 0.407);
+    }
+}
+.header{
+    
+    width: 80%;
+    margin-left: 3%;
+}
+.card{
+    width: 70%;
+    height: 85%;
+    padding: 16px;
+    padding-bottom: 38px;
+    border-radius: 4px;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(202, 202, 202);
+    background-color: #fff;
+}
+label{
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+input:hover{
+    background-color: #d6eaff;
+}
+.head{
+    width: 80%;
+    margin-left: 3.3%;
+    margin-bottom: 1%;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    color: #007BFF;
+    font-size: 26px;
+    .fas{
+        font-size: 48px;
+        margin-right: 2%;
+
+    }
+}
+form{
+    width: 90%;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    height: 100%;
+}
+.name{
+    width: 100%;
+    height: 120px;
+    margin-top: 3px;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    position:relative;
+    input{
+        width: 100%;
+        height: 38px;
+        border-radius: 4px;
+        padding-left: 12px;
+        font-size: 16px;
+        border: 1px solid rgb(206, 206, 206);
+    }
+}
+.gender{
+    width: 100%;
+    height: 60px;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    margin-bottom: 1%;
+    input[type="radio"]{
+        width: 20px;
+        height: 20px;
+        accent-color: #269E42;
+    }
+}
+.all{
+    width: 62%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    label{
+        color: rgb(57, 57, 57);
+    }
+}
+.male{
+     
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    justify-content: center;
+    cursor: pointer;
+    accent-color: blue;
+}
+.number{
+    height: 100px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    input{
+        width: 90%;
+        height: 40px;
+        border-radius: 4px;
+        padding-left: 12px;
+        font-size: 16px;
+        border: 1px solid rgb(206, 206, 206);
+    }
+    .mobile{
+        width: 100%;
+    }
+}
+.age{
+    height: 100%;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+   justify-content: flex-start;
+   gap: 4px;
+    width: 100%;
+    margin-top: 1%;
+}
+.btns{
+    width: 100%;
+    height: 46px;
+    display: flex;
+    align-items: last baseline;
+    justify-content: space-between;
+    button[type="submit"]{
+        width: 47%;
+        height: 38px;
+        font-size: 16px;
+        border: none;
+        color: white;
+        background-image: linear-gradient(to left, #10441C, #269E42);
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    button[type="reset"]{
+        width: 47%;
+        height: 38px;
+        border: 1px solid #269E42;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        background: linear-gradient(to left, #10441C, #269E42);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+    }
+}
+
+
+
+.class-email{
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    .name{
+    width: 50%;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    cursor: pointer;
+    accent-color: blue;
+    }
+    input{
+        width: 90%;
+    }
+    .code{
+        width: 100%;
+        }
+}
+
+
+
+

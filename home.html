@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Header</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="stylesheet" href="./fontawesome-free-6.5.2-web/css/fontawesome.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="./Images/green logo1.png" alt="Hospital Logo">
+            <span>Smart Attendance<br>System</span>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a class="active" href="./index.html">Home</a></li>
+                <li><a class="a" href="./About.html">About us</a></li>
+                <li><a class="a" href="./Service.html">Services</a></li>
+                <li><a class="a" href="./contact.html">Contact us</a</li>
+                <li><a class="login-button" href="./login.php"><button class="login" type="button">Login</button></a></li>
+                <div class="drop-down-container">
+                    <!-- Arrow icon -->
+                    <i id="dropdown-arrow" class="fa fa-chevron-down"></i>
+                    
+                    <!-- Dropdown Menu -->
+                    <div id="dropdown" class="dropdown-content">
+                        <a href="./registration.php"><button id="register-admin-btn">Register as Admin</button></a>
+                    </div>
+                </div>
+            </ul>
+        </nav>
+    </header>
+<section>
+    <div class="left-container">
+        <!-- Plus Signs -->
+        <div class="plus-sign plus1"></div>
+        <div class="plus-sign plus2"></div>
+        <div class="plus-sign plus3"></div>
+        <div class="plus-sign plus4"></div>
+        <div class="plus-sign plus5"></div>
+
+
+        <!-- Content Section -->
+        <div class="content">
+            <h1>Track Attendance<br> Smarter, Not Harder!</h1>
+            <h3>Every day matters! So let's make every moment counts.</h3>
+            <div class="register-section">
+                <a class="btn" href="./Dashboard/Student Dashboard/student-register.php"><button class="register" type="button">Register now</button></a>
+            </div>
+            <p class="address">Citec HITM, <i>Yaounde-Nsimeyong</i></p>
+        </div>
+
+        <!-- Wave Background -->
+        <div class="wave"></div>
+    </div>
+
+    <div class="right-container">    
+    <div class="main">
+        <div class="circle circle-large"></div>
+        <div class="circle circle-medium"></div>
+        <div class="circle circle-small"></div>
+    </div>
+
+
+    <div class="animated-background"></div>
+    </div>
+</section>
+<footer class="footer">
+    <i>&copy; 2025 Smart Attendance System. All Rights Reserved.</i>
+</footer>
+
+
+<div id="loading-container">
+    <div class="loading-spinner">
+        <span class="loading-text">loading</span>
+    </div>
+</div>
+</body>
+<script>
+    
+document.getElementById('dropdown-arrow').addEventListener('click', function() {
+    var dropdown = document.getElementById('dropdown');
+    var arrow = document.getElementById('dropdown-arrow');
+
+    // Toggle dropdown visibility
+    dropdown.classList.toggle('show');
+
+    // Toggle arrow rotation
+    arrow.classList.toggle('clicked');
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const loadingContainer = document.getElementById("loading-container");
+
+    // Delay for links before navigating
+    document.querySelectorAll("a").forEach(link => {
+        if (link.href) {
+            link.addEventListener("click", function (event) {
+                event.preventDefault();
+                loadingContainer.style.display = "flex";
+                setTimeout(() => {
+                    window.location.href = link.href;
+                }, 1500);
+            });
+        }
+    });
+
+    // Delay for form submissions
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", function () {
+            loadingContainer.style.display = "flex";
+        });
+    });
+
+    // Hide loading screen when the page fully loads
+    window.addEventListener("load", function () {
+        loadingContainer.style.display = "none";
+    });
+});
+</script>
+</html>

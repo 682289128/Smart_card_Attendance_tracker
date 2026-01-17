@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About page</title>
+    <link rel="icon" href="./Images/green logo.png" type="image/png" >
+    <link rel="stylesheet" href="./css/About.css?v=1.0">
+    <link rel="stylesheet" href="./fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="stylesheet" href="./fontawesome-free-6.5.2-web/css/fontawesome.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="./Images/green logo1.png" alt="Logo">
+            <span>Smart Attendance<br>System</span>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a class="a" href="index.html">Home</a></li>
+                <li><a class="active" href="./About.html">About us</a></li>
+                <li><a class="a" href="./Service.html">Services</a></li>
+                <li><a class="a" href="./contact.html">Contact us</a</li>
+                <li><a class="login-button" href="./login.php"><button class="login" type="button">Login</button></a></li>
+                <div class="drop-down-container">
+                    <!-- Arrow icon -->
+                    <i id="dropdown-arrow" class="fa fa-chevron-down"></i>
+                    
+                    <!-- Dropdown Menu -->
+                    <div id="dropdown" class="dropdown-content">
+                        <a href="./registration.php"><button id="register-admin-btn">Register as Admin</button></a>
+                    </div>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+<div class="main">
+    <aside class="aside">
+        <h1 class="about-us">About Us</h1>
+        <div class="hero">
+            <h2>Smart Card Attendance System</h2>
+            <p>Effortless and efficient attendance management with smart technology.</p>
+        </div>
+    </aside>
+
+<div class="mid">
+    <section class="intro">
+        <h2>What is the Smart Card Attendance System?</h2>
+        <p>This system revolutionizes attendance tracking using smart card technology. It automates check-ins, reduces fraud, and ensures seamless attendance monitoring for institutions.</p>
+    </section>
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <p>Students tap their smart cards on the scanner, instantly recording attendance. The system categorizes them as present, late, or absent based on predefined rules. Admins can view, manage, and generate reports effortlessly.</p>
+    </section>
+</div>
+    <section class="features">
+        <h2>Key Features</h2>
+        <div class="feature-grid">
+            <div class="feature-box">⚡ Real-time Attendance</div>
+            <div class="feature-box">🔒 Secure Authentication</div>
+            <div class="feature-box">📊 Data Analytics & Reports</div>
+            <div class="feature-box">📅 Easy Leave Request System</div>
+            <div class="feature-box">📡 Contactless Scanning</div>
+            <div class="feature-box">📜 Automated Record Keeping</div>
+        </div>
+    </section>
+
+
+    <section class="benefits">
+        <h2>Why Use This System?</h2>
+        <ul class="sub-benefits">
+            <li>✅ Eliminates manual errors</li>
+            <li>✅ Saves time and resources</li>
+            <li>✅ Provides real-time attendance insights</li>
+            <li>✅ Improves security and accountability</li>
+        </ul>
+    </section>
+
+    <section class="smart-card-image">
+        <h2>Smart Card Technology</h2>
+        <p>Smart cards enhance security and efficiency in attendance tracking. Below is a visual representation of a smart card system.</p>
+        <div class="card-container">
+            <img src="./Images/SlideShow/D.png" alt="Smart Card">
+        </div>
+    </section>
+</div> 
+
+<footer class="footer">
+    <i>&copy; 2025 Smart Attendance System. All Rights Reserved.</i>
+</footer>
+
+
+<div id="loading-container">
+    <div class="loading-spinner">
+        <span class="loading-text">loading</span>
+    </div>
+</div>
+</body>
+<script>
+    
+document.getElementById('dropdown-arrow').addEventListener('click', function() {
+    var dropdown = document.getElementById('dropdown');
+    var arrow = document.getElementById('dropdown-arrow');
+
+    // Toggle dropdown visibility
+    dropdown.classList.toggle('show');
+
+    // Toggle arrow rotation
+    arrow.classList.toggle('clicked');
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const loadingContainer = document.getElementById("loading-container");
+
+    // Delay for links before navigating
+    document.querySelectorAll("a").forEach(link => {
+        if (link.href) {
+            link.addEventListener("click", function (event) {
+                event.preventDefault();
+                loadingContainer.style.display = "flex";
+                setTimeout(() => {
+                    window.location.href = link.href;
+                }, 1500);
+            });
+        }
+    });
+
+    // Delay for form submissions
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", function () {
+            loadingContainer.style.display = "flex";
+        });
+    });
+
+    // Hide loading screen when the page fully loads
+    window.addEventListener("load", function () {
+        loadingContainer.style.display = "none";
+    });
+});
+</script>
+</html>

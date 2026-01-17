@@ -1,0 +1,427 @@
+
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body{
+    width: 100%;
+
+}
+/* Header Styling */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #0097a7; /* Adjust based on image */
+    padding: 20px 50px;
+    position: relative;
+    height: 80px;
+}
+header{
+    position: absolute;
+    top: 0px;
+}
+
+.login{
+    width: 90%;
+    height: 30px;
+    background-color: #fff;
+    color: #269E42;
+    font-size: 16px;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+}
+.login-button{
+    width: 90px;
+}
+.login:hover{
+    background-color: #ffffffb6;
+}
+
+a{  
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    width: 90px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    text-decoration: none;
+}
+.a:hover{
+    border-bottom: 3px solid #fff;
+    
+}
+.active{
+    font-weight: 600;
+    width: 90px;
+    border-bottom: 3px solid #fff;
+    
+
+}
+
+/* Curved Section */
+.header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20%;
+    height: 100%;
+    background-color: white;
+    border-bottom-right-radius: 50px;
+}
+
+/* Logo Section */
+.logo {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo img {
+    width: 50px; /* Adjust size as needed */
+    height: auto;
+    margin-right: 10px;
+}
+
+.logo span {
+    color: #0097a7;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Navigation */
+.nav ul {
+    display: flex;
+    list-style: none;
+    position: relative;
+    z-index: 2;
+}
+
+.nav ul li {
+    margin: 0 15px;
+}
+
+.main{
+    width: 100%;
+}
+
+
+
+#dropdown-arrow {
+    font-size: 24px;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.3s ease;
+}
+
+#dropdown-arrow.clicked {
+    transform: rotate(180deg); /* Rotate the arrow when clicked */
+}
+#dropdown a{
+    width: 100%;
+}
+.dropdown-content {
+    display: none;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 200px;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+    margin-top: 20px;
+    position: absolute;
+    right: -40px;
+}
+
+#register-admin-btn {
+    padding: 10px;
+    background-image: linear-gradient(to left, #10441C, #269E42);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    width: 100%;
+    cursor: pointer;
+}
+
+#register-admin-btn:hover {
+    background-image: linear-gradient(to left, #10441cbf, #269e42db);
+    background-color: #01fb3bfb;
+}
+
+.dropdown-content.show {
+    position: absolute;
+    display: block;
+    opacity: 1;
+}
+
+
+
+
+.footer {
+    background-color:#0097a7;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    font-size: 14px;
+    position: relative;
+    bottom: 3%;
+    width: 100%;
+    height: 80px;
+    animation: fadeInUp 1s ease-in-out;
+}
+.footer i{
+    font-size: 16px;
+}
+/* Smooth Fade-in Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* Header */
+.aside {
+    color: #0097a7;
+    width: 100%;
+    height: 120px;
+    padding: 40px 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: left;
+    margin-bottom: 6%;
+    animation: fadeInDown 1.5s ease-in-out;
+}
+.aside .hero{
+    width: 40%;
+    position: absolute;
+    right: 8%;
+    top:25%;
+    h2{
+        font-size: 30px;
+    }
+    p{
+        font-size: 20px;
+    }
+}
+.about-us{
+    width: 30%;
+    font-size: 62px;
+    text-align: right;
+}
+/* Section Styling  background: linear-gradient(135deg, #0097a7, #e3f7f7);*/
+section {
+    margin: 40px auto;
+    padding: 20px;
+    max-width: 100%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    animation: fadeInUp 1s ease-in-out;
+}
+.intro{
+    width: 97%;
+    text-align: justify;
+    width: 47%;
+    border: 1px solid rgba(0, 0, 0, 0.174);
+    padding: 20px;
+    p{
+        font-size: 18px;
+        margin-top: 1%;
+        color: #333;
+    }
+}
+/* Features Grid */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.feature-box {
+    background:#0097a7;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: transform 0.3s ease-in-out;
+}
+
+.feature-box:hover {
+    transform: scale(1.04);
+}
+.mid{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    border: 1px solid rgba(0, 0, 0, 0.174);
+}
+.how-it-works{
+    width: 47%;
+    border: 1px solid rgba(0, 0, 0, 0.174);
+    color: #333;
+    p{
+        margin-top: 1%;
+        font-size: 18px;
+    }
+}
+/* Benefits List */
+.benefits ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.benefits li {
+    background: #0097a7;
+    color: white;
+    width: 24%;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    height: 68px;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.benefits li:hover {
+    transform: translateX(10px);
+}
+
+/* Smart Card Image */
+.card-container {
+    margin-top: 20px;
+}
+
+.card-container img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    animation: bounce 2s infinite;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    padding: 10px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+
+
+
+/* Loading container - centers everything */
+#loading-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.7);
+    width: 100%;
+    height: 100%;
+}
+
+/* Spinner - creates the rotating effect */
+.loading-spinner {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+/* Rotating semi-circle */
+.loading-spinner::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 8px solid transparent;
+    border-top: 8px solid #00bcd4;
+    border-right: 8px solid #00bcd4;
+    animation: spin 1.2s linear infinite;
+}
+
+/* Loading text */
+.loading-text {
+    position: absolute;
+    font-size: 16px;
+    color: #00bcd4;
+    font-weight: bold;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Smooth rotation animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,422 @@
+    /* General Page Styles */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+      color: #333;
+      }
+  
+      header {
+        background-color: #3498db;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 24px;
+        position: relative;
+      }
+  
+      header .back-arrow {
+        position: absolute;
+        left: 4%;
+        font-size: 20px;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+  
+      header .back-arrow:hover {
+        transform: scale(1.2);
+      }
+      h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+  
+
+
+/*DAILY ATTENDANCE REPORT*/
+.container {
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Header Section */
+.header {
+  margin-bottom: 50px;
+}
+
+/* Title with Animation */
+.animated-title {
+  font-size: 3em;
+  color: #3498db;
+  font-weight: bold;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Button Section */
+.buttons {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 50px;
+  height: 50vh;
+}
+
+.export-btn {
+  padding: 20px 40px;
+  font-size: 1.5em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 25%;
+  animation: bounce 1s infinite alternate;
+}
+
+/* Button Colors */
+.export-daily {
+  background-color: #27ae60; /* Green */
+  color: white;
+}
+
+.export-weekly {
+  background-color: #3498db; /* Blue */
+  color: white;
+  width: 100%;
+}
+
+.export-monthly {
+  background-color: #1abc9c; /* Light Green */
+  color: white;
+  width: 100%;
+}
+
+/* Button Hover Effect */
+.export-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Subject Box */
+.subject-box {
+  margin: 10px 0;
+  padding: 10px;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.subject-box select {
+  padding: 10px;
+  margin-right: 10px;
+}
+
+.subject-box .delete-icon {
+  font-size: 1.5em;
+  color: red;
+  cursor: pointer;
+}
+
+/* Input Field for Date */
+
+/* Generate Report Button */
+.generate-report-btn {
+  background-color: #3498db;
+  color: white;
+  position: relative;
+  left: 270px;
+  padding: 15px 25px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.generate-report-btn:hover {
+  background-color: #2980b9;
+}
+
+/* Table Styles */
+.attendance-table {
+  width: 100%;
+  margin-top: 30px;
+  border-collapse: collapse;
+  font-size: 1.2em;
+}
+
+.attendance-table th, .attendance-table td {
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+.attendance-table th {
+  padding: 12px;
+  background-color: #3498db;
+  color: white;
+}
+
+.attendance-table td {
+  padding: 6px;
+  font-size: 17px;
+  background-color: #f4f4f9;
+}
+
+.attendance-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.attendance-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Download Report Button */
+.download-btn {
+  background-color: #27ae60;
+  color: white;
+  padding: 15px 25px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  background-color: #2ecc71;
+}
+
+/* Unresponsive Design Elements */
+.extra-elements {
+  background-color: #f0f0f0;
+  height: 50px;
+  margin-top: 40px;
+  opacity: 0;
+}
+
+
+
+/* Table Styling */
+.table-container {
+  display: none;
+  text-align: center;
+  width: 85%;
+  height: fit-content;
+  padding: 20px;
+  margin-left: 8%;
+}
+.attend-infos{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.Teacher{
+  font-size: 20px;
+  color: red;
+
+}
+h1{
+  color:#2ecc71;
+}
+.large-text {
+  font-size: 32px;
+  font-weight: normal;
+  color: #1787f7;
+  margin-bottom: 10px;
+}
+
+.attendance-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.attendance-table th, .attendance-table td {
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.attendance-table th {
+  background-color:#1787f7;
+  color: white;
+}
+
+.sub-column {
+  border-left: 1px solid #ddd;
+}
+
+/* Download Button */
+.download-btn {
+  margin-left: 4px;
+  margin-top: 16px;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: none;
+}
+
+.download-btn:hover {
+  background-color: #218838;
+}
+
+
+    /* Dropdown & Date Picker */
+    select, input[type="date"] {
+      width: 250px;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #28a745;
+      border-radius: 5px;
+  }
+
+  select:focus, input[type="date"]:focus {
+      border-color: #28a745;
+      outline: none;
+  }
+ #daily-report-interface{
+    background-color:#9dc6f0;
+    width: 50%;
+    height: 70px;
+    padding: 14px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    position: relative;
+    left: 270px;
+    label{
+      color:#fff;
+      font-size: 18px;
+    }
+ }
+  .selectClass{
+    height: 100%;
+     width: 30%;
+     flex-direction: column;
+     display: flex;
+     align-items: flex-start;
+     justify-content: space-evenly;
+  }
+  .date{
+    height: 75%;
+    position: absolute;
+    right:20%;
+    top: 12%;
+  }
+.subjects-container{
+  width: 52.5%;
+  max-width: 52.5%;
+  overflow-x: auto;
+  position: relative;
+  left: 262px;
+  margin: 8px;
+
+}
+.fa-times{
+  font-size: 20px;
+}
+
+
+.subject-box {
+  cursor: pointer;
+  padding: 10px;
+  margin: 5px;
+  display: inline-block;
+  background-color: #f0f0f0;
+  border-radius: 5px;
+  transition: opacity 0.3s, background-color 0.3s;
+}
+.subject-box.unselected {
+  opacity: 0.5;
+}
+.subject-box.selected {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  opacity: 1;
+}
+.format-dropdown {
+  width: 18%;
+  position: relative;
+  right: 0%;
+  cursor: pointer;
+  padding: 8px;
+  margin: 10px 0;
+  background-color: #f0f0f0;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  label{
+    width: 100%;
+    text-align: left;
+    font-size: 18px;
+    display: block;
+    margin-bottom: -8px;
+    
+  }
+}
+.format-dropdown.open {
+  opacity: 1;
+}
+.format-dropdown select {
+  background-color: #f0f0f0;
+  border: 1px solid #aeaeae;
+  border-radius: 5px;
+}
+.download-image-btn{
+  background-color: #3498db;
+  color: white;
+  position: absolute;
+  right: 1.5%;
+  top:14%;
+  padding: 10px 20px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.status-present {
+  color: green;
+  font-weight: bold;
+}
+
+.status-late {
+  color: orange;
+  font-weight: bold;
+}
+
+.status-absent {
+  color: red;
+  font-weight: bold;
+}
+
+
+a{
+  width: 25%;
+  background-color: #f7e817;
+}
+.profile{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap:12px;
+}
+.image{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}

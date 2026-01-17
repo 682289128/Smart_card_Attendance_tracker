@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Attendance Statistics</title>
+    <link rel="stylesheet" href="./css/monthly-export.css?v=1.1">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/fontawesome.min.css">
+    <script src="js/html2canvas.min.js"></script> <!-- Local html2canvas -->
+    <script src="js/jspdf.umd.min.js"></script> <!-- Local jsPDF -->
+</head>
+<body>
+    <header>
+        <span class="back-arrow" onclick="goBack()"><i class="fas fa-arrow-left"></i></span>
+        Export Monthly Statistics
+      </header>
+    <div class="container" id="selection-form">
+        <label>Select Class</label>
+        <select id="class-selection" onchange="showMonthDropdown()">
+            <option value="">--Select Class--</option>
+        </select>
+        
+        <div id="month-container" class="hidden">
+            <label>Select Month</label>
+            <input type="month" id="month-selection" class="month-selection">
+            <button class="generate-btn" onclick="generateStatistics()">Generate Statistics</button>
+        </div>
+    </div>
+    
+    <div class="container hidden" id="statistics-container">
+        <h3>Monthly Attendance Statistics</h3>
+    
+        <div class="head">
+            <h2 id="selected-info"></h2>
+            <button class="image-btn" onclick="downloadImage()">Download as Image</button>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Student Name</th>
+                        <th>Total Present (times)</th>
+                        <th>Total Late (times)</th>
+                        <th>Total Absent (times)</th>
+                        <th>Total Attendance Rate (%)</th>
+                        <th>Rank</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="download-section">
+            <label class="download-format" for="format-selection">Download Format:</label>
+            <select id="format-selection">
+                <option value="csv">CSV</option>
+                <option value="pdf">PDF</option>
+            </select>
+            <button class="download" onclick="downloadFile()">Download</button>
+        </div>
+    </div>
+    
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+    fetchClasses();
+});
+
+function fetchClasses() {
+    let xhr = new XMLHttpRequest();
+    xhr.open("GET", "MonthlyStatistics.php", true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            try {
+                let classes = JSON.parse(xhr.responseText);
+                let classDropdown = document.getElementById("class-selection");
+                
+                if (classes.length > 0) {
+                    classes.forEach(cls => {
+                        let option = document.createElement("option");
+                        option.value = cls.id;
+                        option.textContent = cls.class_name;
+                        classDropdown.appendChild(option);
+                    });
+                } else {
+                    classDropdown.innerHTML = "<option value=''>No classes available</option>";
+                }
+            } catch (error) {
+                console.error("Error parsing class data:", error);
+            }
+        }
+    };
+    xhr.send();
+}
+
+
+function showMonthDropdown() {
+    document.getElementById("month-container").classList.remove("hidden");
+}
+
+
+function showMonthDropdown() {
+    document.getElementById("month-container").classList.remove("hidden");
+}
+
+function generateStatistics() {
+    let classDropdown = document.getElementById("class-selection");
+    let selectedClassID = classDropdown.value;
+    let selectedClassName = classDropdown.options[classDropdown.selectedIndex].text;
+    let selectedMonth = document.getElementById("month-selection").value;
+
+    if (selectedClassID && selectedMonth) {
+        // Convert the selected month (YYYY-MM) to "MMM, YYYY" format
+        let monthDate = new Date(selectedMonth + "-01"); // Append day to avoid errors
+        let formattedMonth = monthDate.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+
+        // Update display information
+        let infoText = `Class: ${selectedClassName} | Month: ${formattedMonth}`;
+        document.getElementById("selected-info").innerText = infoText;
+
+
+        // Show the statistics container
+        document.getElementById("selection-form").classList.add("hidden");
+        document.getElementById("statistics-container").style.display = "block";
+        document.getElementById("statistics-container").classList.remove("hidden");
+
+        let xhr = new XMLHttpRequest();
+        xhr.open("POST", "MonthlyStatistics.php", true);
+        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                try {
+                    let response = JSON.parse(xhr.responseText);
+                    let tbody = document.querySelector("tbody");
+                    tbody.innerHTML = "";
+
+                    if (response.length > 0) {
+                        response.forEach((student, index) => {
+                            let row = document.createElement("tr");
+                            row.innerHTML = `
+                                <td>${index + 1}</td>
+                                <td>
+                                    <div class="profile"> 
+                                        <div class="image" style="background-image: url('${student.profile_picture}')"></div>
+                                        <span>${student.full_name}</span>
+                                    </div>
+                                </td>
+                                <td>${student.present}</td>
+                                <td>${student.late}</td>
+                                <td>${student.absent}</td>
+                                <td>${student.attendance_rate.toFixed(2)}%</td>
+                                <td>${student.rank}</td>
+                            `;
+                            tbody.appendChild(row);
+                        });
+                    } else {
+                        tbody.innerHTML = "<tr><td colspan='7'>No data available for this selection.</td></tr>";
+                    }
+                } catch (error) {
+                    console.error("Error parsing response:", error);
+                }
+            }
+        };
+        document.getElementById("statistics-container").style.width = "80%";
+        document.getElementById("statistics-container").style.top = "10px";
+        xhr.send(`class_id=${selectedClassID}&month=${selectedMonth}`);
+    } else {
+        alert("Please select both class and month.");
+    }
+}
+
+
+
+
+function downloadImage() {
+    let content = document.getElementById("statistics-container");
+    if (!content) {
+        console.error("Error: Unable to find the element for exporting.");
+        return;
+    }
+
+    let downloadSection = document.querySelector(".download-section");
+    let imageBtn = document.querySelector(".image-btn");
+
+    // Hide buttons and dropdown before capture
+    downloadSection.style.display = "none";
+    imageBtn.style.display = "none";
+
+    html2canvas(content, {
+        scale: window.devicePixelRatio * 3, // Higher scale for better quality
+        useCORS: true, // Ensure external images load properly
+        allowTaint: true
+    }).then(canvas => {
+        let link = document.createElement("a");
+        link.href = canvas.toDataURL("image/png");
+        link.download = `Attendance_${document.getElementById("class-selection").value}_${document.getElementById("month-selection").value}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // Restore buttons after capture
+        downloadSection.style.display = "block";
+        imageBtn.style.display = "block";
+    }).catch(error => {
+        console.error("Error capturing screenshot:", error);
+        downloadSection.style.display = "block";
+        imageBtn.style.display = "block"; // Ensure buttons reappear even if error occurs
+    });
+}
+
+function downloadFile() {
+    let format = document.getElementById("format-selection").value;
+    let filename = `Attendance_${document.getElementById("class-selection").value}_${document.getElementById("month-selection").value}`;
+    let content = document.getElementById("statistics-container");
+    
+    if (!content) {
+        console.error("Error: Table container not found.");
+        return;
+    }
+
+    let downloadSection = document.querySelector(".download-section");
+    let imageBtn = document.querySelector(".image-btn");
+
+    // Hide buttons and dropdown before capture
+    downloadSection.style.display = "none";
+    imageBtn.style.display = "none";
+
+    if (format === "pdf") {
+        let { jsPDF } = window.jspdf;
+        let doc = new jsPDF("l", "mm", "a4"); // Landscape mode for better fit
+
+        html2canvas(content, {
+            scale: 2, // Higher scale for better quality
+            useCORS: true,
+            allowTaint: true
+        }).then(canvas => {
+            let imgData = canvas.toDataURL("image/png");
+            let imgWidth = 290; // A4 width in landscape
+            let imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+            doc.addImage(imgData, "PNG", 10, 10, imgWidth, imgHeight);
+            doc.save(`${filename}.pdf`);
+
+            // Restore buttons after capture
+            downloadSection.style.display = "block";
+            imageBtn.style.display = "block";
+        }).catch(error => {
+            console.error("Error generating PDF:", error);
+            downloadSection.style.display = "block";
+            imageBtn.style.display = "block";
+        });
+    } else if (format === "csv") {
+        let csvContent = "data:text/csv;charset=utf-8,";
+        let rows = document.querySelectorAll("table tr");
+
+        rows.forEach(row => {
+            let cols = row.querySelectorAll("td, th");
+            let rowData = [];
+            cols.forEach(col => rowData.push(col.innerText));
+            csvContent += rowData.join(",") + "\n";
+        });
+
+        let encodedUri = encodeURI(csvContent);
+        let link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `${filename}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // Restore buttons after capture
+        downloadSection.style.display = "block";
+        imageBtn.style.display = "block";
+    }
+}
+</script>
+</body>
+</html>

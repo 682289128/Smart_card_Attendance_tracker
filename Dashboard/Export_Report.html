@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export Attendance</title>
+  <link rel="stylesheet" href="./css/export_report.css?v=1.0">
+  <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/all.min.css">
+  <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/fontawesome.min.css">
+</head>
+<body>
+  <header>
+    <span class="back-arrow" onclick="goBack()"><i class="fas fa-arrow-left"></i></span>
+    Export Attendance
+  </header>
+
+  <div class="container">
+    <div class="header">
+        <h1 class="animated-title">Export Attendance Reports</h1>
+    </div>
+
+    <div class="buttons">
+        <button class="export-btn export-daily" onclick="exportDailyReport()">Export Daily Attendance</button>
+        <a href="./weekly_export.html"><button class="export-btn export-weekly">Export Weekly Attendance</button></a>
+        <a href="./monthly-export.html"><button class="export-btn export-monthly" onclick="exportMonthlyStatistics()">Export Monthly Statistics</button></a>
+    </div>
+
+
+    <!--DAILY ATTENDANCE REPORT-->
+
+    <div id="daily-report-interface" style="display:none;">
+      <div class="selectClass">
+          <label for="class-dropdown">Select Class:</label>
+          <select id="class-dropdown" onchange="fetchSubjects()">
+              <option value="" selected>Select Class</option>
+              <option value="Class 1">Class 1</option>
+              <option value="Class 2">Class 2</option>
+          </select>
+      </div>
+
+      <div class="selectClass date">
+          <label id="Date-label" for="attendance-date" style="display:none;">Select Date:</label>
+          <input type="date" id="attendance-date" style="display:none;" onchange="fetchClasses()">
+      </div>
+    </div>
+
+    <div id="subjects-container" class="subjects-container"></div>
+    
+    <button class="generate-report-btn" onclick="generateReport()" style="display:none;">Generate Report</button>
+  </div>
+
+  <div id="table-container" class="table-container" style="display:none;">
+        <h1>Daily Attendance Report</h1>
+    <div class="attend-infos">
+        <div id="selected-class" class="large-text"></div>
+        <div id="selected-date" class="large-text"></div>
+        <div id="teacher-name" class="Teacher"></div>
+    </div>
+    <table class="attendance-table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Student Name</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th id="selected-subject-header">Subject & Status</th>
+            </tr>
+        </thead>
+        <tbody id="attendance-body"></tbody>
+    </table>
+
+    <div class="format-dropdown">
+    <label for="download-format">Select a format:</label>&nbsp;&nbsp;
+      <select id="download-format" onchange="selectDownloadFormat()">
+        <option value="csv">CSV</option>
+        <option value="pdf">PDF</option>
+      </select>
+    </div>
+    
+    <button class="download-btn" onclick="downloadReport()" style="display: block;">Download Report</button>
+    <button class="download-image-btn" onclick="downloadImage()" style="display:block;">Download as Image</button>
+  </div>
+
+
+
+  <!--WEEKLY ATTENDANCE EXPORT-->
+
+
+  
+   <!-- Local html2canvas Script -->
+   <script src="js/html2canvas.min.js"></script>
+
+     <!-- Local jsPDF Script -->
+  <script src="js/jsPDF.umd.min.js"></script>
+  <script>
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    fetchClasses();
+});
+
+function goBack() {
+    window.history.back();
+}
+
+function exportDailyReport() {
+    document.querySelector('.buttons').style.display = 'none';
+    
+    let header = document.getElementById('header');
+    if (header) {
+        header.style.top = "0px";
+    }
+
+    document.getElementById('daily-report-interface').style.display = 'block';
+}
+
+function fetchClasses() {
+    fetch('DailyExport.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'action=fetch_classes'
+    })
+    .then(response => response.json())
+    .then(data => {
+        let classDropdown = document.getElementById('class-dropdown');
+        classDropdown.innerHTML = '<option value="">Select Class</option>';
+        data.forEach(classItem => {
+            let option = document.createElement('option');
+            option.value = classItem.id;
+            option.textContent = classItem.class_name;
+            classDropdown.appendChild(option);
+        });
+    });
+}
+
+function fetchSubjects() {
+    let classId = document.getElementById('class-dropdown').value;
+    if (!classId) return;
+    
+    document.getElementById('attendance-date').style.display = 'block';
+    document.getElementById('Date-label').style.display = 'block';
+    
+    fetch('DailyExport.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `action=fetch_subjects&class_id=${classId}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        let subjectsContainer = document.getElementById('subjects-container');
+        subjectsContainer.innerHTML = '';
+        data.forEach(subject => {
+            let subjectBox = document.createElement('div');
+            subjectBox.classList.add('subject-box', 'unselected');
+            subjectBox.innerText = subject.subject_name;
+            subjectBox.setAttribute('data-teacher', subject.description);
+            subjectBox.setAttribute('data-subject-id', subject.id); // Store subject ID
+            subjectBox.onclick = function() { selectSubject(this); };
+            subjectsContainer.appendChild(subjectBox);
+        });
+        document.querySelector('.generate-report-btn').style.display = 'block';
+    });
+}
+
+let selectedSubject = '';
+let selectedTeacher = '';
+let selectedSubjectId = '';
+
+function selectSubject(selectedElement) {
+    let subjectBoxes = document.querySelectorAll('.subject-box');
+    subjectBoxes.forEach(box => {
+        box.classList.remove('selected');
+        box.classList.add('unselected');
+    });
+    selectedElement.classList.remove('unselected');
+    selectedElement.classList.add('selected');
+    
+    selectedSubject = selectedElement.innerText;
+    selectedTeacher = selectedElement.getAttribute('data-teacher');
+    selectedSubjectId = selectedElement.getAttribute('data-subject-id'); // Get subject ID
+}
+
+function generateReport() {
+    let classId = document.getElementById('class-dropdown').value;
+    let date = document.getElementById('attendance-date').value;
+
+    if (!classId || !date || !selectedSubjectId) {
+        alert('Please select a class, date, and subject.');
+        return;
+    }
+
+    document.getElementById('selected-class').innerText = `Class: ${document.getElementById('class-dropdown').options[document.getElementById('class-dropdown').selectedIndex].text}`;
+    document.getElementById('selected-date').innerText = `Date: ${date}`;
+    document.getElementById('selected-subject-header').innerText = `Subject: ${selectedSubject}`;
+
+    fetch('DailyExport.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `action=fetch_attendance&class_id=${classId}&subject_id=${selectedSubjectId}&date=${date}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        let attendanceBody = document.getElementById('attendance-body');
+        attendanceBody.innerHTML = '';
+
+        data.forEach((record, index) => {
+            let statusClass = record.status.toLowerCase() === 'present' ? 'status-present' :
+                              record.status.toLowerCase() === 'late' ? 'status-late' :
+                              'status-absent';
+
+            let row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>
+                    <div class="profile"> 
+                        <div class="image" style="background-image: url('${record.profile_picture}')"></div>
+                        <span> ${record.full_name}</span>
+                    </div>
+                </td>
+                <td>${record.attendance_time}</td>
+                <td>${record.final_scan}</td>
+                <td class="${statusClass}">${record.status}</td>
+            `;
+            attendanceBody.appendChild(row);
+        });
+
+        document.querySelector('.container').style.display = 'none';
+        document.getElementById('table-container').style.display = 'block';
+    })
+    .catch(error => console.error('Error fetching attendance:', error));
+}
+
+function selectDownloadFormat() {
+    // Simply update based on selection.
+}
+
+function getFileName() {
+    let className = document.getElementById('class-dropdown').value.replace(/\s+/g, '_'); 
+    let subjectName = selectedSubject.replace(/\s+/g, '_'); 
+    let date = document.getElementById('attendance-date').value;
+    return `${className}_${subjectName}_${date}`; 
+}
+
+function downloadReport() {
+    let format = document.getElementById('download-format').value;
+    if (format === 'csv') {
+        downloadCSV();
+    } else if (format === 'pdf') {
+        downloadPDF();
+    }
+}
+
+function downloadCSV() {
+    let csv = 'No,Student Name,Start Time,End Time,Subject & Status\n';
+    document.querySelectorAll('.attendance-table tbody tr').forEach(row => {
+        let rowData = Array.from(row.children).map(cell => cell.innerText).join(',');
+        csv += rowData + '\n';
+    });
+
+    let fileName = getFileName() + '.csv';
+    let blob = new Blob([csv], { type: 'text/csv' });
+    let link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = fileName;
+    link.click();
+}
+
+const { jsPDF } = window.jspdf;
+
+function downloadPDF() {
+    let doc = new jsPDF('p', 'mm', 'a4'); // Standard A4 size in portrait mode
+    let tableContainer = document.getElementById('table-container');
+    let dropdown = document.querySelector('.format-dropdown');
+    let downloadButton = document.querySelector('.download-btn');
+    let downloadImageButton = document.querySelector('.download-image-btn');
+
+    // Hide elements before capture
+    dropdown.style.display = 'none';
+    downloadButton.style.display = 'none';
+    downloadImageButton.style.display = 'none';
+
+    html2canvas(tableContainer, { scale: 2 }).then(function(canvas) {
+        let imgWidth = 190; // Adjusted width for A4 PDF
+        let imgHeight = (canvas.height * imgWidth) / canvas.width; // Maintain aspect ratio
+
+        let imgData = canvas.toDataURL('image/png');
+        doc.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+        let fileName = getFileName() + '.pdf';
+        doc.save(fileName);
+
+        // Restore elements after download
+        dropdown.style.display = 'block';
+        downloadButton.style.display = 'block';
+        downloadImageButton.style.display = 'block';
+    });
+}
+
+
+function downloadImage() {
+    let tableContainer = document.getElementById('table-container');
+    let dropdown = document.querySelector('.format-dropdown');
+    let downloadButton = document.querySelector('.download-btn');
+    let downloadImageButton = document.querySelector('.download-image-btn');
+
+    dropdown.style.display = 'none';
+    downloadButton.style.display = 'none';
+    downloadImageButton.style.display = 'none';
+
+    html2canvas(tableContainer).then(function(canvas) {
+        let fileName = getFileName() + '.png';
+        let link = document.createElement('a');
+        link.href = canvas.toDataURL('image/png');
+        link.download = fileName;
+        link.click();
+
+        dropdown.style.display = 'block';
+        downloadButton.style.display = 'block';
+        downloadImageButton.style.display = 'block';
+    });
+}
+  </script>
+  </body>
+</html>

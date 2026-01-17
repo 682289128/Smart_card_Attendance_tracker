@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management</title>
+    <link rel="stylesheet" href="./css/edit_subject.css?v=1.0">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/fontawesome.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Back Button -->
+        <div class="back-button">
+            <button onclick="goBack()"><i class="fas fa-arrow-left"></i> Back</button>
+        </div>
+
+        <header>
+            <h1>Manage Courses</h1>
+            <p>Keep track of all the registered Courses and their details.</p>
+        </header>
+        <div class="table-header">
+            <h2>List of Subjects</h2>
+            <a href="#" id="addNewSubjectBtn">
+                <button class="btn-add-new">
+                    <i class="fas fa-plus"></i> Add New
+                </button>
+            </a>
+        </div>
+        <div class="table-container">
+            <table class="classes-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Subject Name</th>
+                        <th>Lecturer</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="subjectsTableBody">
+                    <!-- Subjects will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+     <!-- Modal for Editing -->
+     <div class="modal" id="editModal">
+        <div class="modal-content">
+            <i class="fas fa-times close-btn" onclick="closeEditModal()"></i>
+            <h2>Edit Subject Details</h2>
+            <div class="form-group">
+                <label for="subjectName">Subject Name:</label>
+                <input type="text" id="subjectName" placeholder="Enter subject name">
+            </div>
+            <div class="form-group">
+                <label for="subjectDescription">Lecturer:</label>
+                <textarea id="subjectDescription" placeholder="Enter Lecturer's name..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-save" onclick="saveChanges()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// Global variable to store the classId passed from the edit class page
+let classId = new URLSearchParams(window.location.search).get('classId'); // e.g., ?classId=1
+
+// JavaScript function to go back to the previous page
+function goBack() {
+    window.history.back();
+}
+
+// Function to fetch subjects for the given classId
+function fetchSubjects() {
+    fetch(`./edit_subject_process.php?action=getSubjectsByClass&classId=${classId}`)
+        .then(response => response.json())
+        .then(data => {
+            const subjectsTableBody = document.getElementById("subjectsTableBody");
+            subjectsTableBody.innerHTML = ""; // Clear previous subjects
+
+            if (data.length > 0) {
+                data.forEach(subject => {
+                    subjectsTableBody.innerHTML += `
+                        <tr>
+                            <td>${subject.id}</td>
+                            <td>${subject.subject_name}</td>
+                            <td>${subject.description}</td>
+                            <td>
+                                <button class="btn-edit" onclick="openEditModal(${subject.id}, '${subject.subject_name}', '${subject.description}')"><i class="fas fa-edit"></i></button>
+                                <button class="btn-delete" onclick="deleteSubject(${subject.id})"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } else {
+                subjectsTableBody.innerHTML = "<tr><td colspan='4'>No subjects found for this class.</td></tr>";
+            }
+        })
+        .catch(error => console.error("Error fetching subjects:", error));
+}
+
+// Function to open the edit modal with existing subject data
+function openEditModal(subjectId, subjectName, subjectDescription) {
+    document.getElementById('subjectName').value = subjectName;
+    document.getElementById('subjectDescription').value = subjectDescription;
+    document.getElementById('editModal').style.display = 'block';
+
+    // Store subjectId globally for use in saving changes
+    window.currentSubjectId = subjectId;
+}
+
+// Function to close the edit modal
+function closeEditModal() {
+    document.getElementById('editModal').style.display = 'none';
+}
+
+// Function to save the changes made in the modal
+function saveChanges() {
+    const subjectName = document.getElementById('subjectName').value;
+    const subjectDescription = document.getElementById('subjectDescription').value;
+
+    if (subjectName.trim() === "" || subjectDescription.trim() === "") {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    fetch(`./edit_subject_process.php?action=updateSubject`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            subjectId: window.currentSubjectId,
+            subjectName: subjectName,
+            subjectDescription: subjectDescription
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert("Subject updated successfully!");
+            closeEditModal();
+            fetchSubjects(); // Refresh subjects table
+        } else {
+            alert("Failed to update subject.");
+        }
+    })
+    .catch(error => console.error("Error updating subject:", error));
+}
+
+// Function to delete a subject
+function deleteSubject(subjectId) {
+    if (confirm("Are you sure you want to delete this subject?")) {
+        fetch(`./edit_subject_process.php?action=deleteSubject&subjectId=${subjectId}`, {
+            method: "GET"
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Subject deleted successfully!");
+                fetchSubjects(); // Refresh subjects table
+            } else {
+                alert("Failed to delete subject.");
+            }
+        })
+        .catch(error => console.error("Error deleting subject:", error));
+}
+};
+// Add event listener for the "Add New" button to redirect with classId
+document.getElementById('addNewSubjectBtn').addEventListener('click', function () {
+    window.location.href = `add-course.php?class_id=${classId}`; // Pass class_id to the add_course.php
+});
+
+// Fetch subjects when the page loads
+document.addEventListener("DOMContentLoaded", function() {
+    fetchSubjects();
+});
+
+</script>
+</body>
+</html>

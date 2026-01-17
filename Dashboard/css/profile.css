@@ -1,0 +1,536 @@
+body{
+    padding-top: 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: right;
+    user-select: none;
+    font-family: Arial, sans-serif;
+}
+
+aside{
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+section{
+    width: 100%;
+    height: 100vh;
+    background-color: #fff;
+}
+header{
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+   background-color: #fff;
+   padding-left: 24px;
+   margin-bottom: 1%;
+   h2{
+    font-size: 29px;
+    color:#007BFF;
+   }
+}
+
+/*Profile section*/
+/*Upload picture*/
+.profile-picture {
+    background-color: #0066d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 2px solid #fff;
+    border-radius: 50%; /* Circular profile picture */
+    background-color: #fff; /* Placeholder background color */
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.315);
+    background-size: cover;
+    background-position: center;
+    width: 200px;
+    height: 200px;
+    background-color: #585858;
+    .fa-plus{
+        color: #fff;
+        font-size: 18px;
+    }
+
+}
+.form{
+    width: fit-content;
+    height: fit-content;
+}
+.middle{
+    color: #fff;
+    text-align: center;
+    font-size: 18px;
+}
+.submit{
+    position: absolute;
+    left: 25%;
+    top: 48%;
+    padding: 10px 20px;
+    cursor: pointer;
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.348);
+    border-radius: 24px;
+    color: #fff;
+    background-color: #10441C;
+    border: none;
+}
+#uploadBtn {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    color:#007BFF;
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.203);
+    border-radius: 50%;
+    border: none;
+    background-color: #048723;
+    padding: 4px;
+    cursor: pointer;
+}
+
+#fileInput {
+    display: none;
+}
+
+
+.add-image{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: #0066d2;
+}
+.paragraph{
+    font-size: 20px;
+    color: #0066d2;
+    margin-left: 2.5%;
+}
+.image-section{
+    background-color: #000000ca;
+    width:100%;
+    height: 100%;
+    gap:20px;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    border: none; 
+    .name{
+        font-size: 42px;
+        color: #cecece;
+    }
+}
+
+
+.main-container{
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color:#fff;
+}
+.container{
+    width: 48%;
+    height: 100%;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 1px 1px 1px 0px rgba(136, 136, 136, 0.479);
+}
+
+.card{
+    width: 90%;
+    margin-left: 2%;
+    height: 60vh;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    position: relative;
+    bottom: 40px;
+}
+.element{
+    width: 95%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: left;
+    padding: 8px;
+    i{
+        font-size: 24px;
+        color: #007BFF;
+    }
+    span{
+        font-size: 18px;
+    }
+}
+.head{
+    color: #fff;
+    font-size: 24px;
+    position: relative;
+    bottom: 60px;
+}
+.name{
+   color: #fff;
+   font-size: 30px;
+}
+.brown{
+    background-color: #f1f0f0a4;
+}
+.Information{
+    font-size: 24px;
+    color: #007BFF;
+}
+.h3{
+    color:#000;
+    font-size: 24px;
+}
+p{
+    color: #545454;
+}
+.btn{
+    width: 90%;
+    height: 65px;
+    margin-left: 3%;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    position: relative;
+    bottom: 20px;
+    a{
+        font-size: 15px;
+        text-decoration: none;
+        color:#007BFF;
+    }
+
+}
+.edit-btn{
+    width: 80%;
+    height: 38px;
+    color: #fff;
+    background-image: linear-gradient(to left, #10441C, #269E42);
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.edit-btn:hover{
+    background-image: linear-gradient(to left, #10441cbf, #269e42db);
+    background-color: #01fb3bfb;
+    cursor: pointer;
+}
+.icon{
+    position: absolute;
+    bottom: 4%;
+    right: 30%;
+    color: #545454;
+}
+.container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.students-section {
+    text-align: center;
+    margin-bottom: 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    width: 60px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Activity Section */
+.activity-section h2 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    animation: slideIn 1s ease-in-out;
+}
+
+.activity-list {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    height: 300px;
+    overflow-y:scroll;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.activity-list li {
+    background-color: #e8f4fc;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 1.1em;
+    transition: transform 0.3s;
+}
+
+.activity-list li:hover {
+    transform: translateX(10px);
+    background-color: #d1edfa;
+}
+
+/* Students Section */
+.students-section h2 {
+    font-size: 1.5em;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #0066d2;
+    animation: slideIn 1s ease-in-out;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.students-slider {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+}
+
+.student-card {
+    text-align: center;
+    min-width: 120px;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+}
+.student-card img {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    margin-top: 10px;
+}
+.student-card p {
+    margin: 10px 0;
+    font-size: 1em;
+}
+
+.student-card:hover {
+    transform: scale(1.1);
+    background-color: #f0faff;
+}
+
+/* Arrows */
+.arrow-btn {
+    background-color: #0078D7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1.5em;
+    cursor: pointer;
+    border-radius: 50%;
+    margin: 0 10px;
+    transition: background-color 0.3s;
+}
+
+.arrow-btn:hover {
+    background-color: #005ba1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+/*modal  */
+
+/* General Modal Styles */
+.custom-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.custom-modal-content {
+    position: relative;
+    top:20%;
+    left:10%;
+    background: #fff;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: slideDown 0.5s ease-in-out;
+}
+
+.custom-modal-content h3 {
+    margin-bottom: 20px;
+    color:#0066d2;
+}
+
+.custom-modal-content label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+.custom-modal-content input {
+    width: 100%;
+    height: 40px;
+    padding-left:8px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline-color: #269E42;
+    box-sizing: border-box;
+}
+.Form-modal{
+    text-align: left;
+}
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #333;
+}
+
+.close-btn:hover {
+    color: red;
+}
+
+.modal-save-btn {
+    background-color: #4caf50;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.modal-save-btn:hover {
+    background-color: #45a049;
+}
+
+.content{
+    width: 900px; 
+}
+
+        /* Animated Header */
+        .header {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0078D7;
+            position: relative;
+            bottom: 40px;
+            
+        }
+        .profile-picture img {
+            display: block;
+        }
+
+
+        .add-image input {
+            display: none;
+        }
+
+        /* User Details */
+        .name, .email {
+            font-size: 1.2em;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Save Button */
+        .submit {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            display: none; /* Initially hidden */
+            transition: background-color 0.3s;
+        }
+
+        .submit:hover {
+            background-color: #218838;
+        }
+
+
+        /* Back Button */
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color:red;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .name{
+            color: #000;
+            font-size: 30px;
+        }
+
+
+
+
+
+
+
+
+

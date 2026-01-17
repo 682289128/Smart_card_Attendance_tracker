@@ -1,0 +1,264 @@
+body{
+    user-select: none;
+    font-family: Arial, sans-serif;
+}
+.fas{
+    font-size: 24px;
+}
+
+aside{
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+section{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    background-color: #F4F4F4;
+}
+
+header{
+    width: 73%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+   background-color: #fff;
+   h2{
+    font-size: 30px;
+    font-weight: 300;
+    color:#007BFF;
+   }
+}
+
+
+input:hover{
+    background-color: #d6eaff;
+}
+textarea:hover{
+    background-color: #d6eaff;
+}
+.container{
+    width: 86%;
+    height: 80vh;
+    padding-bottom: 3%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+}
+.times{
+    width: 95%;
+    margin-left: 4%;
+    display: flex;
+    justify-content: right;
+    button{
+        width: 40px;
+        height: 40px;
+        border-radius: 3px;
+        border: none;
+        background-color: #fff;
+        cursor: pointer;
+        color: red;
+        box-shadow: 1px 1px 1px 1px rgba(178, 178, 178, 0.407);
+    }
+}
+.header{
+    width: 80%;
+    margin-left: 3%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    top: 24px;
+    .fa-times{
+        color:#e61700;
+        cursor: pointer;
+    }
+}
+.card{
+    width: 70%;
+    height: 320px;
+    padding: 16px;
+    border-radius: 4px;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    border: 1px solid rgb(202, 202, 202);
+    background-color: #fff;
+}
+label{
+    margin-bottom: 8px;
+}
+.head{
+    width: 80%;
+    margin-bottom: 1.5%;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    color: #007BFF;
+    font-size: 26px;
+    .fas{
+        font-size: 32px;
+    }
+}
+form{
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 90%;
+    height: 100%;
+    margin-left: 5%;
+}
+.name{
+    width: 100%;
+    height: 80px;
+    margin-top: 3px;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    input{
+        width: 98%;
+        height: 40px;
+        border-radius: 4px;
+        outline-color:#269E42;
+        padding-left: 12px;
+        font-size: 16px;
+        border: 1px solid rgb(206, 206, 206);
+    }
+}
+.desc{
+    width: 100%;
+    height: 140px;
+    margin-top: 3px;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    textarea{
+        width: 98%;
+        height: 120px;
+        border-radius: 4px;
+        outline-color:#269E42;
+        padding-left: 12px;
+        font-size: 16px;
+        border: 1px solid rgb(91, 91, 91);   
+    }
+}
+.btns{
+    width: 100%;
+    height: 46px;
+    display: flex;
+    align-items: last baseline;
+    justify-content: space-between;
+    button[type="submit"]{
+        width: 47%;
+        height: 38px;
+        font-size: 16px;
+        border: none;
+        color: white;
+        background-image: linear-gradient(to left, #10441C, #269E42);
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    button[type="submit"]:hover{
+        background-image: linear-gradient(to left, #10441cbf, #269e42db);
+        background-color: #01fb3bfb;
+    }
+    button[type="reset"]{
+        width: 47%;
+        height: 38px;
+        border: 1px solid #269E42;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        background: linear-gradient(to left, #10441C, #269E42);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+    }
+
+}
+
+
+
+/* Style the schedule container and rows */
+#schedule-container {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: absolute;
+    left: 44%;
+    background-color: #d6eaff;
+}
+
+.schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+/* Style the select and time inputs */
+.schedule-row select,
+.schedule-row input[type="time"] {
+    padding: 5px 10px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+/* Style the delete button */
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+/* Style the Add and Save buttons */
+#add-schedule-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: white;
+    background-color: #3498db;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#add-schedule-btn:hover,
+button[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+
+

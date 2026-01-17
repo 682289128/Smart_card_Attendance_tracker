@@ -1,0 +1,634 @@
+body{
+    margin: 0;
+    user-select: none;
+    font-family: Arial, sans-serif;
+}
+
+
+section{
+    width: 100%;
+    height: fit-content;
+}
+
+header{
+    width: 100%;
+    height: 300px;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 20px;
+   background-color: #34b172;
+   background-image: url("../../Images/High_school-student-testing-768x512.jpg");
+   background-repeat: no-repeat;
+   background-position: bottom;
+   background-size: 100%;
+   h2{
+    width: fit-content;
+    font-size: 20px;
+    color:#fff;
+   }
+   .h2{
+    gap: 12px;
+    width: fit-content;
+    margin-left: 3%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+   }
+   .topic{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #00000080;
+   }
+   .closeBtn{
+    width: 13%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-right: 3%;
+    color: #fff;
+    text-decoration: none;
+
+   }
+   .close{
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background-color: white;
+        border: none;
+        box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.147);
+        cursor: pointer;
+    }
+
+    .fa-arrow-right{
+        font-size: 20px;
+        color: red;
+    }
+}
+.sub-head{
+    display: flex;
+    align-items: last baseline;
+    justify-content: space-between;
+    width: 70%;
+    height: 260px;
+    h1{
+        position: relative;
+        bottom: 80px;
+        font-size: 60px;
+        color: #fff;
+        font-weight:100;
+    }
+}
+/*Profile section*/
+.profile-pic{
+    width: 80px;
+    height: 75px;
+    border-radius: 40px;
+
+}
+.profile-section{
+    width: 12%;
+    border-bottom-style: 1px;
+    p{
+        font-size: 16px;
+        color: #fff;
+      }
+}
+.profile-name{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap: 10px;
+    p{
+    text-align: justify;
+    }
+    a{
+    color: #ff1e05;
+    }
+}
+.image{
+    margin-top: 1%;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    background-color: #0066d2;
+}
+.pictures{
+    margin-top: 1%;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-color: #dcdcdc;
+    .fa-user{
+        font-size: 24px;
+        color: #4e4e4e;
+      }
+
+}
+
+
+.container{
+    width: 100%;
+    height: 97%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background-color: #f4f4f4;
+}
+.sub-container{
+    width: 40%;
+    background-color: #007BFF;
+    height: 100%;
+    background-image: url('../../Images/student-raising-hand-in-university-class-tab-520x348.avif');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.main{
+    width: 60%;
+    margin-left: 2.5%;
+    h2{
+        font-size: 24px;
+        font-weight: lighter;
+        color: #0066d2;
+    }
+    p{
+        width: 90%;
+        font-size: 18px;
+        text-align: justify;
+    }
+}
+
+/*Upload picture*/
+.profile-picture {
+    background-color: #0066d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 2px solid #fff;
+    border-radius: 50%; /* Circular profile picture */
+    background-color: #fff; /* Placeholder background color */
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.315);
+    background-size: cover;
+    background-position: center;
+    width: 200px;
+    height: 200px;
+    background-color: #585858;
+    .fa-plus{
+        color: #fff;
+        font-size: 18px;
+    }
+
+}
+form{
+    width: fit-content;
+    height: fit-content;
+    margin-top: -18%;
+}
+.middle{
+    color: #fff;
+    text-align: center;
+    font-size: 18px;
+}
+.submit{
+    position: fixed;
+    bottom: 14%;
+    right: 2%;
+    width: 160px;
+    font-size: 17px;
+    cursor: pointer;
+    height: 48px;
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.348);
+    border-radius: 24px;
+    color: #fff;
+    background-color: #10441C;
+    border: none;
+}
+#uploadBtn {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    color:#007BFF;
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.203);
+    border-radius: 50%;
+    border: none;
+    background-color: #048723;
+    padding: 4px;
+    cursor: pointer;
+}
+
+#fileInput {
+    display: none;
+}
+
+
+.add-image{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: #0066d2;
+}
+.paragraph{
+    font-size: 20px;
+    color: #0066d2;
+    margin-left: 2.5%;
+}
+.image-section{
+    background-color: #000000ca;
+    width:100%;
+    height: 100%;
+    gap:20px;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    border: none; 
+    .name{
+        font-size: 42px;
+        color: #cecece;
+    }
+}
+
+.note{
+    margin-left: 2%;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+}
+.description{
+    font-size: 24px;
+    color: rgb(230, 229, 229);
+}
+.desc{
+    color: #fff;
+    font-size: 24px;
+}
+
+
+.card-board{
+    width: 100%;
+    height: 120px;
+    display: flex;
+    align-items: center;
+     justify-content: center;
+   
+}
+h1
+.fa-phone{
+    color: #bcbcbc;
+    font-size: 360x;
+}
+.fa-envelope{
+   font-size: 30px;
+   color: #bcbcbc;
+}
+.fa-contact-card{
+    font-size: 30px;
+    color: #bcbcbc;
+}
+.gender{
+    border: .5px solid rgb(93, 93, 93);
+  width: 50%;
+  height: 100%;
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  .fa{
+    font-size: 20px;
+    color: #585858;
+  }
+}
+.gender:hover{
+    background-color: #67b0ffd6;
+    border-color: #67b0ffd6;
+    cursor:pointer;
+    .number, .a{
+        color: #fff;
+    }
+}
+.number{
+    font-weight: 600;
+    color: #007BFF;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: center;
+}
+.a{
+    text-align: center;
+    font-weight: 600;
+    color: #007BFF;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+
+
+
+.save-changes{
+    width: 90%;
+    height: 38px;
+    margin-left: 5%;
+    margin-top: 4%;
+    border-radius: 24px;
+    background-image: linear-gradient(to left, #10441C, #269E42);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+.dashboard{
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+    background-image: linear-gradient(to left, #10441C, #269E42);
+     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 12%;
+    .fas{
+        font-size: 24px;
+        color: #dddddd;
+    }
+}
+.dashboard-area{
+    width: 95%;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    position: relative;
+}
+
+
+.progression-bar{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+    border-color: #000000b2;
+    border: none;
+    .percentage{
+      font-size: 20px;
+      width: 50px;
+      color: #e6e5e5;
+
+    }
+    label{
+        width: 65px;
+        font-size: 13px;
+        color: #007BFF;
+      }
+}
+.progression-container{
+    width: 86%;
+    height: 12px;
+    background-color: rgb(214, 214, 214);
+    border: 1px solid transparent;
+    .blue{
+        width: 83%;
+        background-color: #048723;
+    }
+    .green{
+         width: 40%;
+        background-color: #f92929;
+    }
+    .red{
+        width: 23%;
+        
+    }
+}
+.Attend{
+    width: 95%;
+    height: 85px;
+    margin-top: 2.5%;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+}
+.participation{
+    font-size: 22px;
+    color: #d6d4d4;
+    font-weight: 600;
+}
+.days{
+    font-size: 20px;
+    color: #d6d4d4;
+    font-weight: 600;
+}
+.progress{
+    height:100%;
+}
+
+
+.main{
+    width: 65%;
+    height: fit-content;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    .fas{
+        font-size: 24px;
+        color: #048723;
+    }
+    .course_name{
+        font-size: 24px;
+        color: #0066d2;
+    }
+}
+.sub-main{
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+.about{
+    margin-bottom: 1%;
+    margin-right: 1%;
+    width: fit-content;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.145);
+    justify-content: center;
+}
+.about:hover{
+    background-color: #c8e1fb;
+    cursor: pointer;
+}
+
+
+
+
+		/* Bottom popup styling */
+    
+        .bottom-popup {
+            display:none;
+            position: absolute;
+            top:0;
+            left: 0;
+            width: 100%;
+            height: 800px;
+            background-color: rgba(0, 0, 0, 0.733);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            z-index: 10;
+            a{
+                width: 20%;
+                height: 100%;
+                flex-direction: column;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                gap:10px
+            }
+            a:hover{
+                box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.373);
+            }
+        span{
+            font-size: 12px;
+            color:rgb(38, 38, 38);
+        }
+        }
+        
+        .popup-content {
+            position: fixed;
+            bottom:0;
+            left: 0;
+            height: 80px;
+            background-color: #fff;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            
+        }
+        
+        .icon {
+             font-size: 30px;    
+        }
+
+        .fa-facebook{
+            color: #4367B2;
+        }
+        .close-btn {
+            width: 20%;
+            height: 100%;
+            background-color: #ff4d4d;
+            color: white;
+            font-size: 17px;
+            border: none;
+            cursor: pointer;
+        }
+
+
+        /* Overall container styling */
+.main {
+    font-family: 'Arial', sans-serif;
+    padding: 20px;
+    background-color: #f7f7f7;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+/* Subject table styling */
+.subject-table {
+    max-height: 0px;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 16px;
+    color: #444;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    overflow-y: scroll;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Table header styling */
+.subject-table thead {
+    background-color: #4CAF50;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.subject-table th, .subject-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+.subject-table th {
+    background-color: #3e8e41;
+}
+
+.subject-table td {
+    background-color: #f9f9f9;
+    transition: background-color 0.3s ease;
+}
+
+/* Hover effect for table rows */
+.subject-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Zebra-striping for rows */
+.subject-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Responsive design for the table */
+@media (max-width: 768px) {
+    .subject-table th, .subject-table td {
+        padding: 8px 10px;
+    }
+
+    .subject-table {
+        font-size: 14px;
+    }
+}
+
+/* Styling for the message when no subjects are found */
+.subject-table p {
+    text-align: center;
+    font-size: 18px;
+    color: #888;
+}
+

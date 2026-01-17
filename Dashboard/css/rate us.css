@@ -1,0 +1,140 @@
+body{
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F4F4F4;
+}
+.body{
+    font-family: Arial, sans-serif;
+    width:50%;
+    height: 90%;
+    border-radius: 4px;
+    background-color: white;
+    text-align: center;
+    user-select: none;
+    position: relative;
+}
+.nav-image{
+    width: 100%;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    .fa{
+        font-size: 24px;
+        text-decoration: none;
+        color: #000;
+    }
+    h3{
+        font-size: 24px;
+    }
+    
+}
+.nav-bar{
+    width: 48%;
+    height: 100px;
+    margin-left: 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: rgb(40, 40, 40);  
+}
+.container{
+    width: 100%;
+    height: 40vh;
+    margin-top: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+form{
+    width: 90%;
+    height: 100%;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+
+.h3{
+    color:#000;
+    font-size: 24px;
+}
+p{
+    color: #545454;
+}
+
+.btn{
+    width: 100%;
+    height: 65px;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    a{
+        font-size: 15px;
+        text-decoration: none;
+        color:#007BFF;
+    }
+
+}
+button{
+    width: 100%;
+    height: 38px;
+    color: #fff;
+    background-image: linear-gradient(to left, #10441C, #269E42);
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+button:hover{
+    background-image: linear-gradient(to left, #10441cbf, #269e42db);
+    background-color: #01fb3bfb;
+    cursor: pointer;
+}
+.icon{
+    color: #545454;
+}
+.foot{
+    margin-top: 12%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/*Rate us stars*/
+.stars {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    justify-content: center;
+  }
+
+  .stars input[type="radio"] {
+    display: none;
+  }
+
+  .stars label {
+    font-size: 78px;
+    color: gray;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .stars input[type="radio"]:checked ~ label {
+    color: gold;
+  }
+
+  .stars label:hover,
+  .stars label:hover ~ label {
+    color: gray;
+  }
+
+
+

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Report</title>
+  <link rel="stylesheet" href="./css/export_class_attendance.css">
+  <link rel="stylesheet" href=".././fontawesome-free-6.5.2-web/css/all.min.css">
+  <link rel="stylesheet" href=".././fontawesome-free-6.5.2-web/css/fontawesome.min.css">
+</head>
+<body>
+  <header><i class="fas fa-arrow-left" onclick="goBack()"></i>Attendance Report</header>
+  <aside>
+    <span class="class">Specialty: Class A</span>
+    <span class="date">Date: January 5, 2025</span>
+  </aside>
+  <div class="container">
+    <div class="table-wrapper">
+      <table id="attendance-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Profile</th>
+            <th>Subject</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+    <button class="download-btn">Download</button>
+  </div>
+  <script>
+
+function goBack() {
+    window.history.back();
+}
+    
+document.addEventListener("DOMContentLoaded", () => {
+  const data = [
+    {
+      id: 1,
+      name: "John Doe",
+      image: "../Images/femme-affaires-afro-americaine-par-fenetre_1303-10869.jpg",
+      attendance: [
+        { subject: "Math", time: "10:00 AM", status: "Present" },
+        { subject: "English Lang", time: "12:00 PM", status: "Present" },
+        { subject: "Literature", time: "2:00 PM", status: "Late" },
+      ],
+    },
+    {
+      id: 2,
+      name: "Mary Doe",
+      image: "../Images/femme-affaires-afro-americaine-par-fenetre_1303-10869.jpg",
+      attendance: [
+        { subject: "Math", time: "10:00 AM", status: "Absent" },
+        { subject: "English Lang", time: "12:00 PM", status: "Absent" },
+        { subject: "Literature", time: "2:00 PM", status: "Absent" },
+      ],
+    },
+  ];
+
+  const tableBody = document.querySelector("#attendance-table tbody");
+
+  data.forEach((student, index) => {
+    student.attendance.forEach((record, i) => {
+      const row = document.createElement("tr");
+
+      if (i === 0) {
+        row.classList.add("teacher-row");
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>
+            <div class="image">
+              <img src="${student.image}" alt="${student.name}" width="40">
+              <span>${student.name}</span>
+            </div>
+          </td>
+          <td>${record.subject}</td>
+          <td class="time">${record.time}</td>
+          <td>
+            <label class="status-label">
+              <input type="radio" name="status-${index}-${i}" value="${record.status}" checked />
+              <span class="${record.status.toLowerCase()}">${record.status[0]}</span>
+            </label>
+          </td>
+        `;
+      } else {
+        row.classList.add("sub-row");
+        row.innerHTML = `
+          <td></td>
+          <td></td>
+          <td>${record.subject}</td>
+          <td class="time">${record.time}</td>
+          <td>
+            <label class="status-label">
+              <input type="radio" name="status-${index}-${i}" value="${record.status}" checked />
+              <span class="${record.status.toLowerCase()}">${record.status[0]}</span>
+            </label>
+          </td>
+        `;
+      }
+
+      tableBody.appendChild(row);
+    });
+  });
+
+  // Adjust table layout for multi-column view if content exceeds viewport
+  const adjustTableLayout = () => {
+    const container = document.querySelector(".table-wrapper");
+    const tableHeight = container.offsetHeight;
+    const viewportHeight = window.innerHeight;
+
+    if (tableHeight > viewportHeight) {
+      container.classList.add("multi-column");
+    } else {
+      container.classList.remove("multi-column");
+    }
+  };
+
+  // Initial adjustment
+  adjustTableLayout();
+
+  // Re-adjust on window resize
+  window.addEventListener("resize", adjustTableLayout);
+});
+  </script>
+</body>
+</html>
+

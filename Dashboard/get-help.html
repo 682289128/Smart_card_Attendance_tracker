@@ -1,0 +1,192 @@
+<html lang="en"></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service page - S-tracker</title>
+    <link rel="stylesheet" href="./css/get-help.css?v=1.0">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/fontawesome.min.css">
+</head>
+<body>
+
+
+    <div class="body">
+
+       <div class="nav-image">
+         <div class="nav-bar">
+            <a onclick="goBack()"><i class="fa fa-arrow-left"></i></a>
+              <h3>Get Help</h3>
+         </div>
+       </div>
+
+       <img src="../Images/Help and support.jpg" alt="" width="25%">
+       
+      <div class="main-container"> 
+       <div class="main"> 
+          <div class="content">
+            <h3>Introduction</h3>
+            <p>Welcome to S-Tracker Help and support page. Here, you'll find answers.
+                to common questions, troubleshooting tips, and ways to contact our support teams
+                if you need further assistance 
+            </p>
+          </div>
+       
+        
+        <div class="content line-btn">
+          <span class="span">Frequently asked Questions(FAQs)</span>
+          <span>1- How do i reset my password?</span>
+          <div class="student-profile">
+            <span onclick="Password()" class="answer">Answer</span>
+        </div>
+      
+    
+        <div id="user_Password" class="bottom-popup">
+            <div class="popup-content">
+             <p class="paragraph">To Reset Your Password, go to the login screen,click
+                "Forgot password" and follow the instructions 
+                inorder to reset your password
+             </p>
+                <button onclick="closePassword()" class="close-btn">Close</button>
+            </div>
+        </div>
+    
+        </div>
+
+
+        <div class="content line-btn">
+            <span>2- How do i update my profile information?</span>
+            <div class="student-profile">
+              <span onclick="Profile_details()" class="answer">Answer</span>
+          </div>
+        
+      
+          <div id="Profile_details" class="bottom-popup">
+              <div class="popup-content">
+               <p class="paragraph">To update your profile information, simply navigate
+                to the "profile" section from the main menu and edit your profile details</p>
+                  <button onclick="closeProfile_details()" class="close-btn">Close</button>
+              </div>
+          </div>
+      
+          </div>
+
+          <div
+          
+          class="content line-btn">
+            <span class="span">Troubleshooting</span>
+            <span>1- I can't log into my account?</span>
+            <div class="student-profile">
+              <span onclick="Login()" class="answer">Solution</span>
+          </div>
+        
+      
+          <div id="Login" class="bottom-popup">
+              <div class="popup-content">
+               <p class="paragraph">If you have a hard time logging into your account?
+                Ensure your user name and password are correct. If in case you forgot yourpassword
+                , kindly use the forgot password option to recover your password</p>
+                  <button onclick="closeLogin()" class="close-btn">Close</button>
+              </div>
+          </div>
+      
+          </div>
+
+
+          <div class="content line-btn">
+            <span>2- The website is not Loading Properly</span>
+            <div class="student-profile">
+              <span onclick="App_not_loading()" class="answer">Solution</span>
+          </div>
+        
+      
+          <div id="App_not_loading" class="bottom-popup">
+              <div class="popup-content">
+               <p class="paragraph">Try closing closing the app and reopening it.
+                ensure that you have a stable internet connection
+               </p>
+                  <button onclick="closeLoadin_app()" class="close-btn">Close</button>
+              </div>
+          </div>
+      
+          </div>
+        </div>         
+           
+        <div class="main">
+          <div class="content">
+           <h3>Contact Support</h3>
+           <p>Email Support</p>
+           
+              <p class="paragraph">For Addition help please contact us at
+                <a href="mailto:tihjoseph105gmail.com">Support@S-trackerapp.com</a>
+              </p>
+         </div>
+    
+         <div class="content">
+            <h3>Phone Support</h3>
+            
+               <p class="paragraph">You can reach us phone at
+                 <a href="tel:+123456780">+123456780</a> during our Godly hours
+               </p>
+          </div>
+    
+          <div class="content">
+            <h3>Feedback Section</h3>
+            
+               <p class="paragraph">We value your feedback! if you have suggestions on how we can improve 
+                our app, please let us know by filling up this form
+                 <a href="./feedback.html">feedback link</a>
+               </p>
+          </div>
+        </div>
+    </div>
+
+        
+<script>
+          function goBack() {
+            window.history.back();
+        }
+
+function Password() {
+    document.getElementById("user_Password").style.display = "flex";
+}
+function closePassword() {
+    document.getElementById("user_Password").style.display = "none";
+}
+
+
+
+function Profile_details() {
+    document.getElementById("Profile_details").style.display = "flex";
+}
+function closeProfile_details() {
+    document.getElementById("Profile_details").style.display = "none";
+}
+
+
+
+function Login() {
+    document.getElementById("Login").style.display = "flex";
+}
+function closeLogin() {
+    document.getElementById("Login").style.display = "none";
+}
+
+
+
+
+function App_not_loading() {
+    document.getElementById("App_not_loading").style.display = "flex";
+}
+function closeLoadin_app() {
+    document.getElementById("App_not_loading").style.display = "none";
+}
+
+
+
+
+
+
+
+
+</script>
+</html>

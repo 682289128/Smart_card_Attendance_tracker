@@ -1,0 +1,152 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+  }
+  
+  .report-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+  }
+  
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+  
+  .class-info h1 {
+    margin: 0;
+    font-size: 24px;
+  }
+  
+  .class-info p {
+    margin: 0;
+    color: #666;
+  }
+  
+  .download-btn {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .download-btn i {
+    margin-right: 10px;
+  }
+  
+  .download-btn:hover {
+    background-color: #0056b3;
+  }
+  
+  .table-container {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  thead th {
+    text-align: left;
+    background-color: #f1f1f1;
+    padding: 10px;
+    font-weight: bold;
+  }
+  
+  tbody td {
+    padding: 10px;
+    text-align: left;
+  }
+  
+  .user-info {
+    display: flex;
+    align-items: center;
+  }
+  
+  .user-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+  
+  .attendance {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .date-header {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .date-row,
+  .day-row {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .date-row div,
+  .day-row div {
+    width: 20px;
+    text-align: center;
+    margin: 2px;
+  }
+  
+  .day-box {
+    width: 20px;
+    height: 20px;
+    margin: 2px;
+    border-radius: 4px;
+    background-color: #e0e0e0; /* Default for unmarked */
+  }
+  
+  .day-box.present {
+    background-color: #4caf50;
+  }
+  
+  .day-box.absent {
+    background-color: #f44336;
+  }
+  
+  .total-time {
+    font-weight: bold;
+  }
+  
+  @media (max-width: 768px) {
+    .class-info h1 {
+      font-size: 18px;
+    }
+  
+    .download-btn {
+      font-size: 14px;
+      padding: 8px 15px;
+    }
+  
+    .day-box {
+      width: 15px;
+      height: 15px;
+    }
+  }

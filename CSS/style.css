@@ -1,0 +1,488 @@
+
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+}
+/* Header Styling */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #0097a7; /* Adjust based on image */
+    padding: 20px 50px;
+    position: relative;
+    height: 80px;
+}
+header{
+    position: absolute;
+    top: 0px;
+}
+
+.login{
+    width: 90%;
+    height: 30px;
+    background-color: #fff;
+    color: #269E42;
+    font-size: 16px;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+}
+.login-button{
+    width: 90px;
+}
+.login:hover{
+    background-color: #ffffffb6;
+}
+
+a{  
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    width: 90px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    text-decoration: none;
+}
+.a:hover{
+    border-bottom: 3px solid #fff;
+    
+}
+.active{
+    font-weight: 600;
+    width: 90px;
+    border-bottom: 3px solid #fff;
+    
+
+}
+
+/* Curved Section */
+.header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20%;
+    height: 100%;
+    background-color: white;
+    border-bottom-right-radius: 50px;
+}
+
+/* Logo Section */
+.logo {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo img {
+    width: 50px; /* Adjust size as needed */
+    height: auto;
+    margin-right: 10px;
+}
+
+.logo span {
+    color: #0097a7;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Navigation */
+.nav ul {
+    display: flex;
+    list-style: none;
+    position: relative;
+    z-index: 2;
+}
+
+.nav ul li {
+    margin: 0 15px;
+}
+
+
+section{
+    width: 100%;
+    height: 83vh;
+    background-color: #fff;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+}
+
+
+/* Main Container */
+.left-container {
+    position: relative;
+    background: white;
+    padding: 50px;
+    width: 50%;
+    height: 70%;
+    border-radius: 10px;
+    margin-top: 5%;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+}
+.content{
+    width: 100%;
+    height: 240px;
+    flex-direction: column;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+/* Plus Signs */
+.plus-sign {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #0097a7;
+    transform: rotate(45deg);
+    z-index: 100;
+    animation: waveMove 4s infinite ease-in-out alternate;
+}
+
+.plus1 {
+    top: 30%;
+    right: 15%;
+}
+
+.plus2 {
+    bottom: 20%;
+    right: 10%;
+}
+.plus3 {
+    bottom: 95%;
+    right: 50%;
+    z-index: 10;
+}
+.plus4 {
+    bottom: -20%;
+    left: 50%;
+    z-index: 10;
+}
+.plus5 {
+    bottom: 90%;
+    left: 180%;
+}
+
+.plus6 {
+    bottom: 90%;
+    right: 10%;
+}
+
+/* Heading & Text */
+h1 {
+    font-size: 48px;
+    color: #0097a7;
+    font-weight: bold;
+}
+
+h3 {
+    font-size: 24px;
+    margin-top: 3%;
+}
+
+/* Address */
+.address {
+    font-size: 14px;
+    color: #555;
+    margin-top: 20px;
+}
+
+.register-section{
+    width: 30%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2%;
+    .arrow{
+        width: 50px;
+    }
+    .btn{
+        width: 75%;
+    }
+ }
+
+
+.register{
+    width: 100%;
+    height: 38px;
+    color: white;
+    border-radius: px;
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.261);
+    background-image: linear-gradient(to left, #10441C, #269E42);
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+}
+.register:hover{
+    background-image: linear-gradient(to left, #10441cbf, #269e42db);
+    background-color: #01fb3bfb;
+}
+/* Animated Wave Background */
+.wave {
+    position: absolute;
+    z-index: 10;
+    bottom: -30px;
+    left: -50px;
+    width: 250px;
+    height: 100px;
+    background: linear-gradient(135deg, #b2ebf2, #80deea);
+    border-top-left-radius: 100px;
+    border-top-right-radius: 100px;
+    opacity: 0.5;
+    animation: waveMove 4s infinite ease-in-out alternate;
+}
+
+/* Wave Animation */
+@keyframes waveMove {
+    from {
+        transform: translateX(0px);
+    }
+    to {
+        transform: translateX(20px);
+    }
+}
+
+
+
+
+
+
+.right-container{
+    width: 50%;
+    background-color: #00796b;
+}
+
+/* Background Decoration */
+.animated-background {
+    position: absolute;
+    right: 0px;
+    bottom: -170px;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(45deg, #0097a7, #00acc1);
+    border-radius: 50%;
+    animation: float 6s infinite alternate ease-in-out;
+    opacity: 0.6;
+}
+
+/* Floating Effect */
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(30px); }
+}
+
+
+/* Blinking Effect */
+@keyframes blink {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Image Circles */
+.main {
+    position: absolute;
+    width: 600px;
+    height: 400px;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 5px solid #00acc1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Large Circle */
+.circle-large {
+    width: 350px;
+    height: 350px;
+    background-image: url('.././Images/SlideShow/D\ \(2\).png'); /* Replace with actual image path */
+    top: 140px;
+    left: 300px;
+    background-position: left;
+}
+
+/* Medium Circle */
+.circle-medium {
+    width: 240px;
+    height: 240px;
+    background-image: url('.././Images/SlideShow/DDigitalAttendance2.png'); /* Replace with actual image path */
+    top: 100px;
+    left: 40px;
+    
+    
+    
+}
+
+/* Small Circle */
+.circle-small {
+    width: 200px;
+    height: 200px;
+    background-image: url('.././Images/Pretty\ smiling\ girl\ with\ hand\ up.png'); /* Replace with actual image path */
+    top: 370px;
+    left: 60px;
+}
+
+
+
+
+
+#dropdown-arrow {
+    font-size: 24px;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.3s ease;
+}
+
+#dropdown-arrow.clicked {
+    transform: rotate(180deg); /* Rotate the arrow when clicked */
+}
+#dropdown a{
+    width: 100%;
+}
+.dropdown-content {
+    display: none;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 200px;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+    margin-top: 20px;
+    position: absolute;
+    right: -40px;
+}
+
+#register-admin-btn {
+    padding: 10px;
+    background-image: linear-gradient(to left, #10441C, #269E42);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    width: 100%;
+    cursor: pointer;
+}
+
+#register-admin-btn:hover {
+    background-image: linear-gradient(to left, #10441cbf, #269e42db);
+    background-color: #01fb3bfb;
+}
+
+.dropdown-content.show {
+    position: absolute;
+    display: block;
+    opacity: 1;
+}
+
+
+
+
+.footer {
+    background-color:#0097a7;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    font-size: 14px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    animation: fadeInUp 1s ease-in-out;
+}
+.footer i{
+    font-size: 16px;
+}
+/* Smooth Fade-in Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+/* Loading container - centers everything */
+#loading-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.7);
+    width: 100%;
+    height: 100%;
+}
+
+/* Spinner - creates the rotating effect */
+.loading-spinner {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+/* Rotating semi-circle */
+.loading-spinner::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 8px solid transparent;
+    border-top: 8px solid #00bcd4;
+    border-right: 8px solid #00bcd4;
+    animation: spin 1s linear infinite;
+}
+
+/* Loading text */
+.loading-text {
+    position: absolute;
+    font-size: 16px;
+    color: #00bcd4;
+    font-weight: bold;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Smooth rotation animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

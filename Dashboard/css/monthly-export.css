@@ -1,0 +1,231 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0px;
+    user-select: none;
+}
+
+header {
+    background-color: #3498db;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+    position: relative;
+  }
+
+  header .back-arrow {
+    position: absolute;
+    left: 4%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  header .back-arrow:hover {
+    transform: scale(1.2);
+  }
+
+.container {
+    width:35%;
+    position: relative;
+    top: 80px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeIn 0.5s ease-in-out forwards;
+}
+#selection-form   label {
+    display: block;
+    font-size: 18px;
+    text-align: left;
+    font-weight: normal;
+    color: #3498db;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+select{
+    width: 100%;
+    padding: 10px;
+    margin-top: 0px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.hidden {
+    display: none;
+}
+.table-container {
+    margin-top: 20px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+th {
+    background: #007bff;
+    color: white;
+}
+.download-section {
+    margin-top: 20px;
+    text-align: left;
+}
+.generate-btn{
+    width: 100%;
+    padding: 10px;
+    margin-top: 0px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    background-color: #28a745;
+    margin-top: 2.5%;
+
+}
+#format-selection{
+    width: 20%;
+}
+#selected-info{
+    display: inline;
+    color: #007bff;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.generate-btn:hover {
+    background:#218838;
+}
+
+.image-btn{
+    width: 16%;
+    padding: 10px;
+    margin-top: 0px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    background-color: #28a745;
+}
+.head{
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+h3{
+    font-size: 30px;
+    color: #28a745;
+    display: inline;
+}
+.image-btn:hover{
+    background:#218838;
+}
+.download{
+    width: 16%;
+    padding: 10px;
+    margin-top: 0px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    background-color: #3498db;
+    margin-top: 1%;
+}
+.download-format{
+        font-size: 20px;
+        text-align: left;
+        font-weight: normal;
+        color: #3498db;
+        margin-top: 12px;
+        margin-bottom: 4px;
+}
+.download:hover {
+    background:#007bff;
+}
+
+
+.image{
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  .profile{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap: 12px;
+  }
+
+
+
+
+  .month-selection {
+    width: 95%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #4CAF50;
+    border-radius: 8px;
+outline:none;
+background:white;
+transition:all 0.3s ease-in-out;
+cursor:pointer;
+position:relative;
+}
+
+.month-selection:hover {
+border-color:
+#45a049;box-shadow: 0px 0px 8px rgba(76, 175, 80, 0.5);
+}
+
+.month-selection:focus {
+border-color:#2e7d32;
+    box-shadow: 0px 0px 12px rgba(46, 125, 50, 0.8);
+transform:scale(1.02);
+}
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+transform:
+        translateY(-10px);
+    }
+    to {
+        opacity: 1;
+transform:
+        translateY(0);
+    }
+}
+
+#month-container {
+animation:
+fadeInSlide 0.5s ease-in-out;
+}

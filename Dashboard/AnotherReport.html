@@ -1,0 +1,462 @@
+<html lang="en"></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report S-tracker</title>
+    <link rel="icon" href="../Images/green logo.png" type="image/png" >
+    <link rel="stylesheet" href="./css/report.css?v=1.0">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/fontawesome.min.css">
+</head>
+<body>
+
+ 
+    <main>
+        <div class="logo">
+            <img src="../Images/green logo.png" width="80px">
+            <aside>
+                <a href="./dashboard.html" ><i class="fas fa-tachometer"></i><span>Get Started</span></a>
+                <a href="./report.html" class="active"><i class="fas fa-file-alt"></i><span>Report</span></a>
+                <a href="./Attendance.html" ><i class="fas fa-clipboard"></i><span>Attendance</span></a>
+                <a href="./student.html" ><i class="fas fa-users-cog"></i><span>Students</span></a>
+                <a href="./setting.html" ><i class="fas fa-cogs"></i><span>Setting</span></a>
+                <a href="./help-and-feedback.html" ><i class="fas fa-question-circle"></i><span>Help/Support</span></a>
+            </aside>
+        </div>
+        <a href="" class="logout"><i class="fas fa-sign-out-alt"></i>Log out</a>
+    </main>
+
+    <section>
+        <header>
+            <h2>Reports</h2>
+            <div class="profile-section">
+                <div class="profile-name">
+                 <img class="profile-pic" src="../Images/smiley-businesswoman-posing-outdoors-with-arms-crossed-copy-space_23-2148767055.jpg" alt="" >
+                 <p>Gloria <br>MCkinney <br> <a href="./profile.html">Edit profile</a></p>
+                </div>
+             </div>
+        </header>
+        
+            <div class="container">
+            
+                <div class="hero">
+                    <div class="courses">
+                        <label for="courses">Select course</label><br>
+                       <select name="" id="">
+                        <option value="Probability">Probability</option>
+                        <option value="Analysis">Analysis</option>
+                        <option value="Web Programming">Web Programming</option>
+                    </select>
+                    </div>
+                    <div class="month">
+                        <div class="select">
+                        <label for="">Select month</label><br>
+                    <input type="month" name="" id="">
+                    </div>
+                </div>
+                 </div>
+
+                 <div class="sub-container">
+                    <div class="dashboard">
+                        <div class="class">
+                          <span class="theme"><i class="fas fa-clock"></i>&nbsp;&nbsp;Today's Statistics</span>
+                        </div>
+                           
+                          <div class="teacher">
+                            <div class="total-students">
+                           <a href="" class="teacher-dashboard">
+                            <button class="add all">
+                                <i class="fas fa-users"></i>
+                                <p class="group"><span class="total">Total Students</span>
+                                   <span class="learners">60 students</span>
+                                   <span class="last-time">70 students last class</span>
+                                </p>
+                            </button>
+                           </a>
+                           
+                           <a href="" class="teacher-dashboard">
+                            <button class="add late">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <p class="group"><span class="total">Total Late</span>
+                                   <span class="learners">20 students</span>
+                                   <span class="last-time">15 students last class</span>
+                                </p>
+                            </button>
+                           </a>
+                            
+                           </div>
+                
+                           <div class="total-students">
+                            <a href="" class="teacher-dashboard">
+                             <button class="add present">
+                                 <i class="fas fa-user-check"></i>
+                                 <p class="group"><span class="total">Total Present</span>
+                                    <span class="learners">45 students</span>
+                                    <span class="last-time">50 students last class</span>
+                                 </p>
+                             </button>
+                            </a>
+                            
+                            <a href="" class="teacher-dashboard">
+                             <button class="add absent">
+                                 <i class="fas fa-user-times"></i>
+                                 <p class="group"><span class="total">Total Absent</span>
+                                    <span class="learners">10 students</span>
+                                    <span class="last-time">13 students last class</span>
+                                 </p>
+                             </button>
+                            </a>
+                             
+                            </div>
+                
+                         </div>
+                       </div>
+                
+                
+                
+                
+                       <div class="attendance-chart">
+                        <div class="monthly-attendance">
+                          <div class="attendance">
+                            <div class="dot"></div>
+                            <div class="theme">Attendance Chart <br> 
+                              <span class="date" id="date-container"></span>
+                            </div>
+                          </div>
+                
+                         <div class="reported-monthly"><i class="fas fa-calendar"></i>&nbsp;&nbsp;This Month</div>
+                    </div>
+                
+                
+                
+                
+                      <div class="percentage-attendance">
+                
+                          <div class="progression-bar">
+                              <label for="">Total Av</label>
+                              <div class="progression-container">
+                                  <div class="progress blue"></div>
+                              </div>
+                              <div class="percentage">83%</div>
+                          </div>
+                
+                          <div class="progression-bar">
+                            <label for="">Present</label>
+                            <div class="progression-container">
+                                <div class="progress green"></div>
+                            </div>
+                            <div class="percentage">66%</div>
+                        </div>
+                
+                        <div class="progression-bar">
+                            <label for="">Absent</label>
+                            <div class="progression-container">
+                                <div class="progress red"></div>
+                            </div>
+                            <div class="percentage">23%</div>
+                        </div>
+                
+                      </div>
+                
+                
+                       </div>
+                 </div>
+            </div>
+      
+
+        <div class="content">
+            <div class="statistics">
+                <i class="fas fa-clock"></i>&nbsp;&nbsp;Today's Attendance</div>
+    
+            <div class="sub-content">
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Che Sylvie - <span class="gender">Female</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Che Sylvie - <span class="gender">Female</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Che Sylvie - <span class="gender">Female</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Che Sylvie - <span class="gender">Female</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                
+            </div>
+
+            <div class="sub-content">
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Che Sylvie - <span class="gender">Female</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Romeo Junior - <span class="gender">Male</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Wan Pablo - <span class="gender">Male</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Karsten Berry - <span class="gender">Male</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                
+            </div>
+            <div class="sub-content">
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Nga Rosyn - <span class="gender">Female</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Tih Joseph - <span class="gender">Male</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Che Sylvie - <span class="gender">Female</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <div class="image"><img class="img" src="../Images/male-student-icon-png_251938 1.png" alt=""></div>
+                    <span>Eli Elise - <span class="gender">Male</span></span>
+                    <form action="">
+                        <div class="attendance-option">
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="present">
+                                <span class="circle p">P</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="Absent">
+                                <span class="circle A">A</span>
+                            </label>
+                            <label for="" class="option">
+                                <input type="radio" name="attendance" id="" value="late">
+                                <span class="circle L">L</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                
+            </div>
+
+     </div>
+
+    
+
+   
+
+    </section>
+    <script>
+         window.onload = function() {
+        const dateContainer = document.getElementById("date-container");
+
+        const today = new Date();
+        const day = String(today.getDate()).padStart(2, '0');
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const year = today.getFullYear();
+        
+        const formattedDate = day +'-'+ month+'-'+year;
+
+        dateContainer.textContent = formattedDate;
+    } 
+
+    document.querySelector('.body').addEventListener('scroll', function() {
+        const child = document.querySelector('.dashboard-btn');
+        child.style.top = `${this.scrollTop}px`;
+    });
+
+    </script>
+</body>
+</html>
